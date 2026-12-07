@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>톡톡 맛있는 한 접시 · 힘찬낙지명가 음식 퍼즐</title>
+<meta name="description" content="화살표 블록을 톡 눌러 빼면 힘찬낙지명가의 음식 사진이 나타나는 쉬운 퍼즐. 시간제한·광고 없이 천천히 즐겨요. 설치 없이 바로 한 판.">
+<link rel="canonical" href="https://cjnakji.kr/game-food.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="톡톡 맛있는 한 접시 | 블록을 빼면 음식이 나타나요">
+<meta property="og:description" content="청주 힘찬낙지명가 음식 퍼즐. 설치 없이 바로 한 판, 천천히 즐겨요.">
+<meta property="og:image" content="https://cjnakji.kr/images/game/food-puzzle-share.jpg">
+<meta property="og:url" content="https://cjnakji.kr/game-food.html">
+<meta name="theme-color" content="#FFF3E2">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+@font-face{font-family:'GmarketSans';font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff) format('woff')}
+@font-face{font-family:'GmarketSans';font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff) format('woff')}
+:root{--ink:#2A1A14;--sub:#6E5446;--bg1:#FFF7EC;--bg2:#FBE6CC;--red:#E8573B;--red-d:#C8442B;--teal:#16706E;--teal-d:#0F5654;--card:#FFFDF8;--line:#F0D9BC;--pot:#2B1E18}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:'GmarketSans',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:500;color:var(--ink);
+ background:radial-gradient(120% 70% at 50% -10%,#FFFBF4 0%,var(--bg1) 45%,var(--bg2) 100%) fixed;overscroll-behavior-y:none}
+button{font-family:inherit;font-weight:700;color:inherit;cursor:pointer;touch-action:manipulation}
+a{color:inherit}
+.scr{display:none;min-height:100dvh;flex-direction:column;align-items:center;padding:max(14px,env(safe-area-inset-top)) 14px max(20px,env(safe-area-inset-bottom))}
+.scr.on{display:flex}
+.wrap{width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center}
+.btn{min-height:58px;border:none;border-radius:16px;padding:0 22px;font-size:20px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+ box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 3px 8px rgba(80,40,15,.16)}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 1px 4px rgba(80,40,15,.16)}
+.btn.red{background:var(--red);color:#fff}
+.btn.teal{background:var(--teal);color:#fff}
+.btn.line{background:var(--card);color:var(--ink);border:2.5px solid var(--pot);box-shadow:0 3px 0 var(--pot)}
+.btn.line:active{box-shadow:0 1px 0 var(--pot)}
+.btn.wide{width:100%}
+.btn small{font-weight:500;font-size:15px;opacity:.9}
+.sm{min-height:50px;font-size:17px;padding:0 14px;white-space:nowrap}
+/* 시작 화면 */
+.brand{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:var(--sub);text-decoration:none;align-self:flex-start;margin:2px 0 12px}
+.brand img{width:34px;height:34px}
+.hero{position:relative;width:100%;border-radius:22px;overflow:hidden;box-shadow:0 16px 32px rgba(90,45,15,.24);aspect-ratio:16/10;background:#3a2a1c;border:8px solid #fff}
+.hero .ph{position:absolute;inset:0;background:center/cover no-repeat}
+.hero .blk{transition:transform .5s cubic-bezier(.5,0,.75,0),opacity .5s}
+.hero .tag{position:absolute;left:10px;top:10px;z-index:3;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;color:var(--red-d)}
+h1{font-size:34px;font-weight:700;margin:24px 0 10px;letter-spacing:-.5px;text-align:center;line-height:1.25}
+h1 em{font-style:normal;color:var(--red)}
+.lead{font-size:20px;line-height:1.6;color:var(--sub);text-align:center;margin:0 0 22px;word-break:keep-all}
+.stack{display:flex;flex-direction:column;gap:12px;width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.note{font-size:15px;color:var(--sub);text-align:center;margin-top:18px;line-height:1.6}
+.links{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px}
+.links a{font-size:17px;font-weight:700;color:var(--teal-d);padding:12px 10px;text-underline-offset:4px}
+/* 머리줄 */
+.top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.pill{background:#FBE1C3;border-radius:999px;padding:10px 14px;font-size:16px;font-weight:700;white-space:nowrap}
+h2{font-size:28px;margin:6px 0 6px;align-self:flex-start}
+.count{font-size:18px;color:var(--sub);align-self:flex-start;margin-bottom:12px}
+/* 난이도 */
+.diff{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin:2px 0 10px}
+.diff button{min-height:62px;border-radius:14px;border:2.5px solid var(--pot);background:var(--card);font-size:19px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 3px 0 var(--pot)}
+.diff button small{font-size:13px;font-weight:500;color:var(--sub)}
+.diff button.on{background:var(--pot);color:#fff}
+.diff button.on small{color:#FBE1C3}
+.dnote{font-size:15px;color:var(--sub);align-self:flex-start;margin:0 0 12px;line-height:1.5;word-break:keep-all}
+/* 목록 */
+.list{display:flex;flex-direction:column;gap:12px;width:100%}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px}
+.item.next{border-color:var(--red);box-shadow:0 0 0 3px rgba(232,87,59,.16)}
+.thumb{width:72px;height:72px;flex:none;border-radius:50%;padding:5px;background:#fff;box-shadow:0 0 0 3px var(--pot),0 4px 8px rgba(60,30,10,.25)}
+.thumb i{display:flex;width:100%;height:100%;align-items:center;justify-content:center;font-style:normal;font-size:28px;font-weight:700;color:#fff;border-radius:50%;background-size:cover;background-position:center}
+.info{flex:1;min-width:0}
+.info b{display:block;font-size:19px;line-height:1.3;word-break:keep-all}
+.marks{display:flex;gap:4px;margin-top:7px;flex-wrap:wrap}
+.marks i{font-style:normal;font-size:12.5px;font-weight:700;border-radius:7px;padding:3px 6px;background:#F3E9DC;color:#A8937F}
+.marks i.ok{background:#DCEFEA;color:var(--teal-d)}
+.item .btn{min-height:52px;font-size:17px;padding:0 14px;flex:none;white-space:nowrap}
+.item .btn.line{box-shadow:0 2px 0 var(--pot)}
+/* 퍼즐 판 */
+#s-play{padding-left:8px;padding-right:8px}
+#s-play .wrap{max-width:780px}
+#s-play .top,.tools{max-width:560px}
+.status{font-size:21px;font-weight:700;margin:2px 0}
+.status b{color:var(--red);font-size:30px}
+.tip{font-size:17px;color:var(--sub);margin:4px 0 10px;text-align:center;min-height:26px;word-break:keep-all;transition:color .2s}
+.tip.warn{color:var(--red-d)}
+.stage{position:relative;width:100%;display:flex;justify-content:center;align-items:center;flex:1;padding:8px 0}
+.plate{position:relative;padding:12px;border-radius:22px;background:#fff;box-shadow:0 0 0 5px var(--pot),0 18px 34px rgba(80,40,10,.3)}
+.board{position:relative;overflow:hidden;border-radius:10px;background:#3a2a1c center/cover no-repeat}
+.blk{position:absolute;padding:0;border:0;background:none;z-index:2}
+.blk .face{position:absolute;inset:2px;border-radius:22%;background:var(--c);display:flex;align-items:center;justify-content:center;
+ box-shadow:inset 0 -4px 0 rgba(0,0,0,.22),inset 0 3px 0 rgba(255,255,255,.28),0 2px 3px rgba(0,0,0,.25)}
+.blk svg{width:62%;height:62%;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 0 rgba(0,0,0,.25))}
+.blk.go{transition:transform .42s cubic-bezier(.45,0,.8,.3),opacity .42s ease-in;pointer-events:none;z-index:3}
+.blk.stuck .face{outline:4px solid #fff;outline-offset:-2px}
+.blk.hint .face{animation:hint 1s ease-in-out infinite}
+@keyframes hint{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,.9)}50%{transform:scale(.9);box-shadow:0 0 0 6px rgba(255,255,255,.9)}}
+.tools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;width:100%;max-width:560px;margin-top:12px}
+.tools .btn{min-height:54px;font-size:17px;padding:0 6px;white-space:nowrap}
+/* 다 찾았을 때 */
+#win{position:fixed;inset:0;z-index:40;display:none;align-items:flex-end;justify-content:center;background:rgba(30,15,8,.55)}
+#win.on{display:flex;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.wcard{width:100%;max-width:560px;background:var(--card);border-radius:26px 26px 0 0;padding:20px 18px max(20px,env(safe-area-inset-bottom));max-height:92dvh;overflow:auto;animation:up .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(60%)}}
+.wcard .big{font-size:27px;font-weight:700;text-align:center;margin:4px 0 4px}
+.wcard .saved{font-size:15px;color:var(--teal-d);text-align:center;margin-bottom:12px}
+.wcard img{width:100%;border-radius:16px;display:block;box-shadow:0 8px 18px rgba(60,30,10,.2)}
+.wcard h3{font-size:23px;margin:14px 0 4px;word-break:keep-all}
+.wcard .price{display:inline-block;background:#FBE1C3;border-radius:10px;padding:6px 10px;font-size:16px;font-weight:700;margin:4px 0 8px}
+.wcard p{font-size:18px;line-height:1.65;color:var(--sub);margin:4px 0 14px;word-break:keep-all}
+.wcard .stack{gap:10px}
+/* 도감 */
+.album{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.album button{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px;text-align:left;font-weight:500}
+.album .ph{aspect-ratio:1;border-radius:12px;background:center/cover no-repeat}
+.album b{display:block;font-size:16px;margin-top:8px;line-height:1.3;word-break:keep-all}
+.empty{font-size:19px;color:var(--sub);text-align:center;line-height:1.6;background:var(--card);border-radius:18px;padding:28px 18px;width:100%}
+.foot{font-size:14px;color:var(--sub);margin-top:20px;text-align:center;line-height:1.6}
+/* 축하 조각 */
+.conf{position:fixed;top:-20px;width:10px;height:14px;border-radius:3px;z-index:45;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(max-width:370px){h1{font-size:29px}.lead{font-size:18px}.tools .btn{font-size:15px}.pill{font-size:14px;padding:8px 10px}.sm{font-size:15px;padding:0 10px}}
+@media(prefers-reduced-motion:reduce){.blk.go{transition:opacity .2s}.blk.hint .face{animation:none;outline:4px solid #fff}.conf{display:none}}
+</style>
+</head>
+<body>
+
+<!-- 시작 -->
+<section class="scr on" id="s-start"><div class="wrap">
+ <a class="brand" href="index.html"><img src="images/chef-nakji-logo.png?v=nk1" alt="">힘찬낙지명가</a>
+ <div class="hero" id="demo" aria-label="음식 사진을 덮은 화살표 블록이 하나씩 빠지는 모습"><div class="ph" id="demoPh"></div><span class="tag">음식 퍼즐</span></div>
+ <h1>톡톡 <em>맛있는</em> 한 접시</h1>
+ <p class="lead">화살표 블록을 톡 누르면 쏙 빠져요.<br>블록을 모두 빼서 숨은 음식을 찾아보세요.</p>
+ <div class="stack">
+  <button class="btn red wide" id="bStart">시작하기 <small id="startSub"></small></button>
+  <button class="btn line wide" data-go="album">내 음식 도감 보기</button>
+ </div>
+ <p class="note">시간제한도, 틀렸다고 깎이는 점수도 없어요.<br>천천히 즐겨 보세요.</p>
+ <div class="links"><a href="game.html">다른 게임 보러 가기 ›</a><a href="index.html">홈페이지로 ›</a></div>
+</div></section>
+
+<!-- 음식 고르기 -->
+<section class="scr" id="s-list"><div class="wrap">
+ <div class="top"><button class="btn line sm" data-go="start">← 처음으로</button><button class="btn line sm" data-go="album">음식 도감</button></div>
+ <h2>음식 고르기</h2>
+ <div class="diff" id="diff" role="tablist" aria-label="난이도"><button data-d="easy" role="tab">쉬움<small>블록 20~30개</small></button><button data-d="mid" role="tab">중간<small>블록 40~55개</small></button><button data-d="hard" role="tab">어려움<small>블록 60~85개</small></button></div>
+ <p class="dnote" id="dnote"></p>
+ <div class="count" id="listCount"></div>
+ <div class="list" id="list"></div>
+ <p class="foot">사진은 모두 힘찬낙지명가에서 직접 찍은 음식이에요.</p>
+</div></section>
+
+<!-- 퍼즐 -->
+<section class="scr" id="s-play"><div class="wrap" style="flex:1">
+ <div class="top"><button class="btn line sm" id="bBack">← 목록</button><span class="pill" id="lvPill"></span><button class="btn line sm" id="bSound" aria-label="효과음 켜고 끄기"></button></div>
+ <div class="status">남은 블록 <b id="left">0</b> 개</div>
+ <div class="tip" id="tip">화살표 앞이 비어 있는 블록부터 눌러 보세요</div>
+ <div class="stage" id="stage"><div class="plate"><div class="board" id="board"></div></div></div>
+ <div class="tools"><button class="btn teal" id="bHint">💡 도와줘요</button><button class="btn line" id="bMusic">🎵 음악</button><button class="btn line" id="bReset">↺ 처음부터</button></div>
+</div></section>
+
+<!-- 도감 -->
+<section class="scr" id="s-album"><div class="wrap">
+ <div class="top"><button class="btn line sm" data-go="start">← 처음으로</button><button class="btn line sm" data-go="list">음식 고르기</button></div>
+ <h2>내 음식 도감</h2>
+ <div class="count" id="albumCount"></div>
+ <div id="albumBox" style="width:100%"></div>
+</div></section>
+
+<!-- 다 찾았어요 / 크게 보기 -->
+<div id="win" role="dialog" aria-modal="true" aria-labelledby="wName"><div class="wcard">
+ <div class="big" id="wBig">다 찾았어요!</div>
+ <div class="saved" id="wSaved">내 음식 도감에 담았어요</div>
+ <img id="wImg" alt="">
+ <h3 id="wName"></h3>
+ <span class="price" id="wPrice"></span>
+ <p id="wSay"></p>
+ <div class="stack">
+  <button class="btn red wide" id="wNext">다음 음식 찾기 →</button>
+  <div class="row2"><a class="btn line" href="menu.html" id="wMenu">메뉴 보기</a><a class="btn teal" href="tel:0432671006">전화 예약</a></div>
+  <button class="btn line wide" id="wClose">목록으로</button>
+ </div>
+</div></div>
+
+<audio id="bgm" preload="none" loop></audio>
+
+<script>
+(function(){
+'use strict';
+/* 음식 10가지: 사진은 매장 메뉴 사진, 가격은 메뉴 페이지(2026.11.12 기준)와 같게 */
+var FOODS=[
+ {id:'yeonpo',name:'산낙지 동충하초 박속연포탕',img:'images/game/food-yeonpo.jpg',w:900,h:654,price:'소 42,000 · 중 59,000 · 대 69,000원',link:'menu.html',
+  say:'박속과 동충하초, 홍게로 낸 시원한 국물에 살아 있는 산낙지를 넣어 끓여요. 찰매생이와 메밀칼국수로 마무리하는 힘찬낙지명가의 간판 메뉴예요.'},
+ {id:'bokkeum',name:'힘찬명가 산낙지볶음',img:'images/game/food-bokkeum.jpg',w:900,h:643,price:'1인 15,000원',link:'menu.html',
+  say:'숙성한 과일소스로 양념해 짜지 않아요. 콩나물과 함께 밥에 쓱쓱 비벼 드시면 더 맛있어요.'},
+ {id:'jjamppong',name:'통낙지짬뽕 (점심 특선)',img:'images/game/food-jjamppong.jpg',w:951,h:787,price:'13,000원 · 점심 특선',link:'menu.html',
+  say:'큼직한 낙지가 한 마리 통째로 올라간 얼큰한 짬뽕이에요. 점심에 든든하게 드시기 좋아요.'},
+ {id:'tangtang',name:'산낙지탕탕이',img:'images/game/food-tangtang.jpg',w:900,h:506,price:'소 25,000 · 중 40,000 · 대 50,000원',link:'menu.html',
+  say:'탁탁탁! 산낙지를 잘게 썰어 입 안에 착착 달라붙어요. 싱싱한 산낙지 맛 그대로예요.'},
+ {id:'sundubu',name:'통낙지순두부탕 (점심 특선)',img:'images/game/food-sundubu.jpg',w:900,h:506,price:'11,000원 · 점심 특선',link:'menu.html',
+  say:'보드라운 순두부에 통낙지를 넣었어요. 드시면 엄마 생각나는 따뜻한 맛이에요.'},
+ {id:'bibim',name:'발효간장 낙지비빔밥 (점심 특선)',img:'images/game/food-bibim.jpg',w:900,h:506,price:'11,000원 · 점심 특선',link:'menu.html',
+  say:'발효간장으로 맛을 낸 낙지를 밥에 비벼 드세요. 맵지 않아 누구나 편하게 드실 수 있어요.'},
+ {id:'nakgopsae',name:'산낙곱새 (5첩)',img:'images/game/food-nakgopsae.jpg',w:900,h:600,price:'중 49,000 · 대 69,000원',link:'menu.html',
+  say:'산낙지, 차돌박이, 소곱창, 새우, 넓적당면이 한 냄비에! 청원생명축제 숨은맛 발굴 우수상을 받은 메뉴예요.'},
+ {id:'set',name:'연포탕 + 산낙지볶음 세트',img:'images/game/food-set.jpg',w:1000,h:637,price:'중 59,000 · 대 79,000원',link:'group.html',
+  say:'시원한 연포탕과 매콤한 산낙지볶음을 한 번에. 재주문율 1위 세트라 송년회·모임에 가장 많이 찾으세요.'},
+ {id:'haesin',name:'산낙지 동충하초 능이해신탕',img:'images/game/food-haesin.jpg',w:1000,h:742,price:'3~4인 119,000원 · 2시간 전 예약',link:'menu.html#haesin',
+  say:'산낙지와 전복·새우·조개, 능이버섯을 한 냄비에 푸짐하게 올려요. 2024 충북음식문화페스타 특별상을 받은 VIP 메뉴예요.'},
+ {id:'table',name:'능이해신탕 한 상 차림',img:'images/game/food-table.jpg',w:1000,h:563,price:'3~4인 119,000원 · 2시간 전 예약',link:'menu.html#haesin',
+  say:'정갈한 반찬과 함께 차려 내는 해신탕 한 상이에요. 귀한 손님 대접, 가족 모임에 잘 어울려요.'}
+];
+var COLORS=['#E8573B','#16706E','#F2A541','#2D4A73','#7A8F2C','#9A2E3C','#C9672A'];
+var DIRS=[[0,-1],[1,0],[0,1],[-1,0]]; /* 위, 오른쪽, 아래, 왼쪽 */
+var DNAME=['위쪽','오른쪽','아래쪽','왼쪽'];
+/* 난이도: 음식 1~3번 / 4~7번 / 8~10번 블록 수 */
+var DIFF={easy:{name:'쉬움',n:[20,24,30],note:'처음 하시는 분께 알맞아요. 블록이 큼직해요.',deep:2},
+ mid:{name:'중간',n:[40,48,54],note:'블록이 조금 작아지고, 먼저 빼야 할 블록을 더 잘 찾아야 해요.',deep:5},
+ hard:{name:'어려움',n:[63,70,80],note:'블록이 작고 많아요. 손가락 끝으로 천천히 눌러 보세요.',deep:8}};
+var DK=['easy','mid','hard'];
+var KEY='hc-food-puzzle-v1';
+var $=function(id){return document.getElementById(id)};
+var S={dn:{easy:{},mid:{},hard:{}},diff:'easy',sound:true,music:false,play:{}};
+try{var saved=JSON.parse(localStorage.getItem(KEY)||'{}');for(var k in saved)S[k]=saved[k]}catch(e){}
+DK.forEach(function(d){S.dn[d]=S.dn[d]||{}});S.play=S.play||{};if(!DIFF[S.diff])S.diff='easy';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function isDone(f,d){return !!S.dn[d||S.diff][f.id]}
+function anyDone(f){return DK.some(function(d){return S.dn[d][f.id]})}
+
+/* 사진 비율에 맞춰 칸 나누기 (칸이 네모에 가깝도록) */
+function gridFor(f,n){var best=null,bv=1e9;for(var c=3;c<=12;c++)for(var r=3;r<=12;r++){var m=c*r;if(Math.abs(m-n)>n*.12)continue;
+ var v=Math.abs(Math.log((f.w/c)/(f.h/r)))*3+Math.abs(m-n)/n;if(v<bv){bv=v;best=[c,r]}}return best||[4,4]}
+function spec(i,d){var D=DIFF[d||S.diff],g=i<3?0:i<7?1:2,cr=gridFor(FOODS[i],D.n[g]);return{cols:cr[0],rows:cr[1],n:cr[0]*cr[1],deep:D.deep}}
+
+/* 퍼즐 만들기: 마지막에 뺄 블록부터 거꾸로 놓아서 언제나 풀 수 있게 */
+function rng(seed){var s=(seed>>>0)||7;return function(){s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296}}
+function path(i,d,cols,rows){var o=[],x=i%cols+DIRS[d][0],y=Math.floor(i/cols)+DIRS[d][1];while(x>=0&&y>=0&&x<cols&&y<rows){o.push(y*cols+x);x+=DIRS[d][0];y+=DIRS[d][1]}return o}
+function build(cols,rows,R){var N=cols*rows,dir=[],put=[],i,d,k;for(i=0;i<N;i++){dir.push(-1);put.push(false)}
+ for(k=0;k<N;k++){var pool=[],best=9;
+  for(i=0;i<N;i++){if(put[i])continue;var ok=[];for(d=0;d<4;d++){if(path(i,d,cols,rows).every(function(j){return !put[j]}))ok.push(d)}
+   if(!ok.length)return null;if(ok.length<best){best=ok.length;pool=[]}if(ok.length===best)pool.push([i,ok])}
+  var pick=pool[Math.floor(R()*pool.length)],dd=pick[1][Math.floor(R()*pick[1].length)];dir[pick[0]]=dd;put[pick[0]]=true}
+ return dir}
+function freeOf(dir,alive,cols,rows){var f=[];for(var i=0;i<dir.length;i++)if(alive[i]&&path(i,dir[i],cols,rows).every(function(j){return !alive[j]}))f.push(i);return f}
+function depth(dir,cols,rows){var alive=dir.map(function(){return true}),n=0,first=0,left=dir.length;
+ while(left){var f=freeOf(dir,alive,cols,rows);if(!f.length)return null;if(!n)first=f.length;f.forEach(function(i){alive[i]=false});left-=f.length;n++}return{n:n,first:first}}
+function makePuzzle(sp,seed){var R=rng(seed),best=null,bs=-1e9,t0=Date.now(),goal=Math.max(2,Math.round(sp.n*.14));
+ for(var t=0;t<300;t++){if(best&&Date.now()-t0>700)break;var d=build(sp.cols,sp.rows,R);if(!d)continue;var q=depth(d,sp.cols,sp.rows);if(!q)continue;
+  var cnt=[0,0,0,0];d.forEach(function(x){cnt[x]++});var skew=Math.max.apply(null,cnt)/d.length;
+  var sc=Math.min(q.n,sp.deep*2)*3-Math.abs(q.first-goal)*2-Math.max(0,skew-.38)*40;if(sc>bs){bs=sc;best=d}}
+ return best}
+function colorsFor(sp,seed){var R=rng(seed*7+3),c=[];for(var i=0;i<sp.n;i++){var k,tries=0;do{k=Math.floor(R()*COLORS.length);tries++}
+ while(tries<12&&((i%sp.cols&&c[i-1]===k)||(i>=sp.cols&&c[i-sp.cols]===k)));c.push(k)}return c}
+function arrowSvg(d){return '<svg viewBox="0 0 24 24" style="transform:rotate('+(d*90)+'deg)"><path d="M12 20V4.5M5.5 11 12 4.5 18.5 11"/></svg>'}
+
+/* 화면 바꾸기 */
+function show(id){document.querySelectorAll('.scr').forEach(function(s){s.classList.toggle('on',s.id==='s-'+id)});window.scrollTo(0,0);
+ if(id==='list')renderList();if(id==='album')renderAlbum();if(id==='start')renderStart();if(id!=='start')stopDemo();else startDemo()}
+document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
+function nextIndex(d){d=d||S.diff;for(var i=0;i<FOODS.length;i++)if(!S.dn[d][FOODS[i].id])return i;return -1}
+function doneCount(d){return FOODS.filter(function(f){return S.dn[d][f.id]}).length}
+function renderStart(){var i=nextIndex(),any=DK.some(function(d){return doneCount(d)});$('startSub').textContent=any&&i>=0?'· '+DIFF[S.diff].name+' '+(i+1)+'번째 음식':''}
+$('bStart').onclick=function(){var any=DK.some(function(d){return doneCount(d)});var i=nextIndex();if(!any)startLevel(0,false);else show('list')};
+document.querySelectorAll('#diff button').forEach(function(b){b.onclick=function(){S.diff=b.dataset.d;save();renderList()}});
+function renderList(){document.querySelectorAll('#diff button').forEach(function(b){var on=b.dataset.d===S.diff;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+ $('dnote').textContent=DIFF[S.diff].note;$('listCount').textContent=DIFF[S.diff].name+': '+FOODS.length+'가지 중 '+doneCount(S.diff)+'가지 찾음';
+ var nx=nextIndex(),L=$('list');L.innerHTML='';
+ FOODS.forEach(function(f,i){var d=document.createElement('div'),got=isDone(f);d.className='item'+(i===nx?' next':'');
+  var th=anyDone(f)?'<i style="background-image:url('+f.img+')"></i>':'<i style="background:'+COLORS[i%COLORS.length]+'">?</i>';
+  var title=anyDone(f)?f.name:'숨은 음식';
+  d.innerHTML='<div class="thumb">'+th+'</div><div class="info"><b>'+(i+1)+'. '+title+'</b><div class="marks">'+DK.map(function(k){return '<i class="'+(S.dn[k][f.id]?'ok':'')+'">'+DIFF[k].name+(S.dn[k][f.id]?' ✓':'')+'</i>'}).join('')+'</div></div>'+
+   (got?'<button class="btn line">다시 하기</button>':'<button class="btn red">풀기</button>');
+  d.querySelector('button').onclick=function(){startLevel(i,got)};L.appendChild(d)})}
+function renderAlbum(){var got=FOODS.filter(anyDone),B=$('albumBox');$('albumCount').textContent='찾은 음식 '+got.length+'가지 / '+FOODS.length+'가지';
+ if(!got.length){B.innerHTML='<div class="empty">아직 찾은 음식이 없어요.<br>첫 번째 음식부터 찾아볼까요?</div><button class="btn red wide" style="margin-top:14px" id="aGo">음식 찾으러 가기</button>';$('aGo').onclick=function(){show('list')};return}
+ B.innerHTML='<div class="album"></div>';var A=B.firstChild;
+ got.forEach(function(f){var b=document.createElement('button');b.innerHTML='<div class="ph" style="background-image:url('+f.img+')"></div><b>'+f.name+'</b><div class="marks">'+DK.map(function(k){return '<i class="'+(S.dn[k][f.id]?'ok':'')+'">'+(S.dn[k][f.id]?'✓ ':'')+DIFF[k].name+'</i>'}).join('')+'</div>';
+  b.onclick=function(){openCard(f,false)};A.appendChild(b)})}
+
+/* 소리: 블록을 뺄 때마다 도레미파솔라시도 */
+var AC=null,SCALE=[523.25,587.33,659.25,698.46,783.99,880,987.77,1046.5],noteI=0;
+function note(f,len,v){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();var t=AC.currentTime;
+ [[1,v],[3,v*.1]].forEach(function(p){var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(f*p[0],t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(p[1],t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+len)})}catch(e){}}
+function sPop(){note(SCALE[noteI%8],.4,.2);noteI++}
+function sBump(){note(196,.18,.18)}
+function sWin(){[523.25,659.25,783.99,1046.5,1318.5].forEach(function(f,i){setTimeout(function(){note(f,.6,.17)},i*140)})}
+function paintSound(){$('bSound').textContent=S.sound?'🔊 소리':'🔇 소리'}
+$('bSound').onclick=function(){S.sound=!S.sound;save();paintSound();if(S.sound)note(783.99,.3,.18)};paintSound();
+/* 배경음악: 홈페이지 겨울 음악 '눈꽃 오르골' (처음엔 꺼져 있음) */
+var bgm=$('bgm');bgm.volume=.3;
+function paintMusic(){$('bMusic').textContent=S.music?'🎵 음악 끔':'🎵 음악 켬'}
+function musicPlay(){if(!bgm.src)bgm.src='audio/xmas-3.mp3';var p=bgm.play();if(p&&p.catch)p.catch(function(){})}
+$('bMusic').onclick=function(){S.music=!S.music;save();paintMusic();if(S.music)musicPlay();else bgm.pause()};paintMusic();
+document.addEventListener('visibilitychange',function(){if(document.hidden)bgm.pause();else if(S.music&&$('s-play').classList.contains('on'))musicPlay()});
+
+/* 판 */
+var G=null;
+function startLevel(i,replay){var f=FOODS[i],dk=S.diff,sp=spec(i,dk),key=f.id+'|'+dk,st=S.play[key];
+ if(!st||replay||!st.dir||st.dir.length!==sp.n){var seed=(Date.now()%100000)+i*977;st={seed:seed,dir:makePuzzle(sp,seed),gone:[]};S.play[key]=st;save()}
+ noteI=0;G={i:i,f:f,dk:dk,sp:sp,st:st,key:key,alive:st.dir.map(function(d,k){return st.gone.indexOf(k)<0}),col:colorsFor(sp,st.seed),busy:0};
+ show('play');layout();if(S.music)musicPlay()}
+function layout(){if(!G)return;var f=G.f,sp=G.sp,board=$('board');board.innerHTML='';
+ $('lvPill').textContent=DIFF[G.dk].name+' · '+(G.i+1)+'번';
+ var vw=Math.min(document.documentElement.clientWidth-16,780)-34;var top=$('stage').getBoundingClientRect().top;
+ var vh=window.innerHeight-top-34-90;var asp=f.w/f.h,W=vw,H=W/asp;if(H>vh&&vh>220){H=vh;W=H*asp}
+ W=Math.floor(W);H=Math.floor(H);board.style.width=W+'px';board.style.height=H+'px';board.style.backgroundImage='url('+f.img+')';
+ var cw=W/sp.cols,ch=H/sp.rows;G.cw=cw;G.ch=ch;G.el=[];
+ G.st.dir.forEach(function(d,k){if(!G.alive[k]){G.el[k]=null;return}var b=document.createElement('button');b.className='blk';b.type='button';
+  b.setAttribute('aria-label',DNAME[d]+' 화살표 블록');
+  b.style.left=(k%sp.cols)*cw+'px';b.style.top=Math.floor(k/sp.cols)*ch+'px';b.style.width=cw+'px';b.style.height=ch+'px';b.style.setProperty('--c',COLORS[G.col[k]]);
+  b.innerHTML='<span class="face"'+(Math.min(cw,ch)<38?' style="inset:1.5px"':'')+'>'+arrowSvg(d)+'</span>';
+  b.onclick=function(){tap(k)};board.appendChild(b);G.el[k]=b});
+ updateLeft();setTip('화살표 앞이 비어 있는 블록부터 눌러 보세요')}
+function updateLeft(){$('left').textContent=G.alive.filter(Boolean).length}
+function setTip(t,warn){var e=$('tip');e.textContent=t;e.classList.toggle('warn',!!warn)}
+function clearHint(){document.querySelectorAll('.blk.hint').forEach(function(b){b.classList.remove('hint')})}
+function tap(k){if(!G||!G.alive[k])return;var sp=G.sp,d=G.st.dir[k],p=path(k,d,sp.cols,sp.rows),block=-1;
+ for(var j=0;j<p.length;j++)if(G.alive[p[j]]){block=p[j];break}
+ var el=G.el[k];clearHint();
+ if(block>=0){sBump();setTip('앞에 있는 블록을 먼저 빼 보세요',true);
+  var dist=(Math.abs((block%sp.cols)-(k%sp.cols))+Math.abs(Math.floor(block/sp.cols)-Math.floor(k/sp.cols))-1),mv=Math.min(.28,.12+dist*.1);
+  var dx=DIRS[d][0]*G.cw*mv,dy=DIRS[d][1]*G.ch*mv;
+  if(el.animate)el.animate([{transform:'translate(0,0)'},{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:240,easing:'ease-out'});
+  var be=G.el[block];if(be){be.classList.add('stuck');if(be.animate)be.animate([{transform:'rotate(0)'},{transform:'rotate(-6deg)'},{transform:'rotate(6deg)'},{transform:'rotate(0)'}],{duration:300});setTimeout(function(){be.classList.remove('stuck')},700)}
+  return}
+ G.alive[k]=false;G.st.gone.push(k);save();sPop();updateLeft();
+ var far=(d===0?(Math.floor(k/sp.cols)+1)*G.ch:d===2?(sp.rows-Math.floor(k/sp.cols))*G.ch:d===3?((k%sp.cols)+1)*G.cw:(sp.cols-(k%sp.cols))*G.cw)+20;
+ el.classList.add('go');requestAnimationFrame(function(){el.style.transform='translate('+(DIRS[d][0]*far)+'px,'+(DIRS[d][1]*far)+'px)';el.style.opacity='0'});
+ setTimeout(function(){el.remove()},460);G.el[k]=null;
+ var left=G.alive.filter(Boolean).length;
+ if(left===0){win()}else setTip(left<=3?'거의 다 됐어요! '+left+'개 남았어요':'잘하셨어요! 계속 빼 보세요')}
+$('bHint').onclick=function(){if(!G)return;clearHint();var f=freeOf(G.st.dir,G.alive,G.sp.cols,G.sp.rows);if(!f.length)return;
+ var k=f[Math.floor(Math.random()*f.length)];if(G.el[k])G.el[k].classList.add('hint');setTip('반짝이는 블록을 눌러 보세요')};
+$('bReset').onclick=function(){if(!G)return;if(G.st.gone.length&&!confirm('처음부터 다시 할까요?'))return;G.st.gone=[];save();G.alive=G.st.dir.map(function(){return true});noteI=0;layout()};
+$('bBack').onclick=function(){bgm.pause();show('list')};
+window.addEventListener('resize',function(){if(G&&$('s-play').classList.contains('on'))layout()});
+
+function confetti(){var cs=['#E8573B','#F2A541','#16706E','#2D4A73','#fff'];for(var i=0;i<46;i++){var c=document.createElement('i');c.className='conf';
+ c.style.left=Math.random()*100+'vw';c.style.background=cs[i%cs.length];c.style.animationDuration=(1.6+Math.random()*1.6)+'s';c.style.animationDelay=(Math.random()*.5)+'s';
+ document.body.appendChild(c);setTimeout(function(x){return function(){x.remove()}}(c),3800)}}
+function win(){var f=G.f;S.dn[G.dk][f.id]=true;delete S.play[G.key];save();setTip('맛있는 '+f.name+' 완성!');
+ setTimeout(function(){sWin();confetti()},350);setTimeout(function(){openCard(f,true)},1300)}
+function openCard(f,fromWin){$('wBig').textContent=fromWin?'다 찾았어요!':'내 음식 도감';$('wSaved').style.display=fromWin?'':'none';
+ $('wImg').src=f.img;$('wImg').alt=f.name+' 사진';$('wName').textContent=f.name;$('wPrice').textContent=f.price;$('wSay').textContent=f.say;$('wMenu').href=f.link;
+ var ni=nextIndex();var nb=$('wNext');
+ if(fromWin&&ni>=0){nb.style.display='';nb.textContent='다음 음식 찾기 →';nb.onclick=function(){closeCard();startLevel(ni,false)}}
+ else if(fromWin){nb.style.display='';nb.textContent=S.diff==='hard'?'모두 찾았어요! 목록 보기':'한 단계 어려운 판 해 보기 →';nb.onclick=function(){closeCard();if(S.diff!=='hard'){S.diff=S.diff==='easy'?'mid':'hard';save()}show('list')}}
+ else nb.style.display='none';
+ $('wClose').textContent=fromWin?'목록으로':'닫기';$('wClose').onclick=function(){closeCard();if(fromWin){bgm.pause();show('list')}};
+ $('win').classList.add('on')}
+function closeCard(){$('win').classList.remove('on')}
+
+/* 시작 화면 미리보기: 작은 판에서 블록이 하나씩 빠짐 */
+var demoT=null;
+function startDemo(){stopDemo();var box=$('demo'),f=FOODS[7],cols=5,rows=3;$('demoPh').style.backgroundImage='url('+f.img+')';
+ box.querySelectorAll('.blk').forEach(function(b){b.remove()});
+ var R=rng(Date.now()%9999+1),dir=null;while(!dir)dir=build(cols,rows,R);var order=[],alive=dir.map(function(){return true}),left=dir.length;
+ while(left){var fr=freeOf(dir,alive,cols,rows);if(!fr.length)break;fr.forEach(function(i){alive[i]=false;order.push(i)});left-=fr.length}
+ var el=[];dir.forEach(function(d,k){var b=document.createElement('span');b.className='blk';b.style.left=(k%cols)*(100/cols)+'%';b.style.top=Math.floor(k/cols)*(100/rows)+'%';
+  b.style.width=(100/cols)+'%';b.style.height=(100/rows)+'%';b.style.setProperty('--c',COLORS[(k*3+1)%COLORS.length]);b.innerHTML='<span class="face">'+arrowSvg(d)+'</span>';box.appendChild(b);el[k]=b});
+ var step=0;demoT=setInterval(function(){if(step<order.length){var k=order[step],d=dir[k];el[k].style.transform='translate('+(DIRS[d][0]*600)+'%,'+(DIRS[d][1]*600)+'%)';el[k].style.opacity='0';step++}
+  else if(step++>order.length+3){startDemo()}},650)}
+function stopDemo(){if(demoT){clearInterval(demoT);demoT=null}}
+
+$('win').addEventListener('click',function(e){if(e.target.id==='win')closeCard()});
+renderStart();startDemo();
+})();
+</script>
+</body>
+</html>

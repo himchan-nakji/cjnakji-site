@@ -1,0 +1,11 @@
+/*.vcf
+  Content-Type: text/vcard; charset=utf-8
+  Content-Disposition: attachment
+
+/images/*
+  Cache-Control: public, max-age=604800
+/assets/*
+  Cache-Control: public, max-age=300
+
+/audio/*
+  Cache-Control: public, max-age=604800

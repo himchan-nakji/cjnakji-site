@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /previous.html
+Disallow: /admin
+Disallow: /downloads/
+Sitemap: https://cjnakji.kr/sitemap.xml
+
+#DaumWebMasterTool:938575df5515b2c60a0961d164436ff7428e672f92732fad81ef8d159058926b:dg3XDx8Pc5Fvb2DGKcFnyg==
