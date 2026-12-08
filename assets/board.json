@@ -1,12 +1,12 @@
 {
   "dash": {
-    "updated": "2026-12-08 08:34",
+    "updated": "2026-12-08T11:49",
     "channels": [
       {
         "name": "홈페이지",
         "sub": "cjnakji.kr",
-        "state": "ok",
-        "stat": "6개 페이지 정상 · HTTPS",
+        "state": "warn",
+        "stat": "GitHub Pages로 이전(12/8) · https 인증서 대기",
         "url": "https://cjnakji.kr/"
       },
       {
@@ -2360,6 +2360,33 @@
           "2026-12-08T08:34",
           "원본",
           "자동 게시"
+        ]
+      ]
+    },
+    {
+      "no": 81,
+      "t": "홈페이지 cjnakji.kr 호스팅 이전 - Netlify → GitHub Pages(무료)",
+      "kind": "웹페이지",
+      "cat": "홈페이지",
+      "at": "2026-12-08T11:49",
+      "img": "images/og-hero-store-20261111.jpg",
+      "status": "확인필요",
+      "desc": "Netlify 월 1,000크레딧이 이번 결제 주기(11/30~12/29) 배포 67회(1,005크레딧)로 소진되어 12/8 아침 홈페이지 전체가 일시정지(503). 무료인 GitHub Pages로 이전: 저장소 himchan-nakji/cjnakji-site 공개 전환, Pages(main/root) 켬, CNAME·.nojekyll 추가, 가비아 DNS @ A 185.199.108~111.153 · www CNAME himchan-nakji.github.io. Netlify 자동 빌드는 Stopped. 관리자 페이지는 비밀번호 로그인만 사용(구글 로그인 숨김). https 인증서는 깃허브 자동 발급 대기 중.",
+      "links": [
+        [
+          "홈페이지",
+          "https://cjnakji.kr/"
+        ],
+        [
+          "깃허브 Pages 설정",
+          "https://github.com/himchan-nakji/cjnakji-site/settings/pages"
+        ]
+      ],
+      "hist": [
+        [
+          "2026-12-08T11:49",
+          "원본",
+          "DNS 변경·http 접속 200 확인, https 인증서 대기"
         ]
       ]
     }
