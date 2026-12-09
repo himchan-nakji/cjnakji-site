@@ -1,6 +1,6 @@
 {
   "dash": {
-    "updated": "2026-12-09T16:46",
+    "updated": "2026-12-09T16:52",
     "channels": [
       {
         "name": "홈페이지",
@@ -2807,6 +2807,29 @@
           "2026-12-09T16:46",
           "원본",
           "통계 설치"
+        ]
+      ]
+    },
+    {
+      "no": 97,
+      "t": "구글 검색 색인 요청 6페이지 (메뉴·오시는길·단체예약 등)",
+      "kind": "설정",
+      "cat": "홈페이지",
+      "at": "2026-12-09T16:52",
+      "img": "images/hero-set-fix.jpg",
+      "status": "확인필요",
+      "desc": "구글 서치콘솔(https://cjnakji.kr/) URL 검사 → 색인 생성 요청: menu.html, location.html, group.html, story.html, gallery.html, ja/ — 모두 \"색인 생성 요청됨\"(우선순위 크롤링 대기열). 요청 전 상태는 모두 \"Google에 등록되어 있지 않음\". 반영까지 며칠~1~2주. 네이버 서치어드바이저 수집 요청은 네이버 로그인 후 진행 예정.",
+      "links": [
+        [
+          "구글 서치콘솔",
+          "https://search.google.com/search-console?resource_id=https%3A%2F%2Fcjnakji.kr%2F"
+        ]
+      ],
+      "hist": [
+        [
+          "2026-12-09T16:52",
+          "원본",
+          "구글 색인 요청"
         ]
       ]
     }
