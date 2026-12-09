@@ -11,7 +11,7 @@ var c=COPY[skin];if(c){var e=d.querySelector('[data-c=eb]'),h=d.querySelector('[
 if(q.get('skin')){d.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^(tel:|sms:|https?:|#|mailto:)/.test(h)||/\.(vcf|jpg|png)$/.test(h))return;var p=h.split('#');p[0]+=(p[0].indexOf('?')>-1?'&':'?')+'skin='+q.get('skin')+(q.get('preview')?'&preview=1':'');a.setAttribute('href',p.join('#'));});}
 /* 메뉴 */
 var bg=d.querySelector('.burger'),mn=d.querySelector('.menu');
-if(bg){bg.addEventListener('click',function(){var o=mn.classList.toggle('on');bg.setAttribute('aria-expanded',o);});mn.addEventListener('click',function(e){if(e.target.tagName==='A')mn.classList.remove('on');});}
+if(bg){var mclose=function(){mn.classList.remove('on');bg.setAttribute('aria-expanded',false);d.body.classList.remove('menu-open');};bg.addEventListener('click',function(e){e.stopPropagation();var o=mn.classList.toggle('on');bg.setAttribute('aria-expanded',o);d.body.classList.toggle('menu-open',o);});mn.addEventListener('click',function(e){if(e.target.closest('a'))mclose();});d.addEventListener('click',function(e){if(mn.classList.contains('on')&&!mn.contains(e.target)&&!bg.contains(e.target))mclose();});d.addEventListener('keydown',function(e){if(e.key==='Escape'&&mn.classList.contains('on'))mclose();});}
 /* 스크롤 등장 */
 var rv=d.querySelectorAll('.rv');
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.12});rv.forEach(function(x){io.observe(x);});}else{rv.forEach(function(x){x.classList.add('in');});}
