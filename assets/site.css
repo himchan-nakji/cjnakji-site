@@ -401,3 +401,5 @@ body.menu-open{overflow:hidden}
 .menu a{min-height:52px;font-size:16px}
 }
 @media(max-width:560px){.strip .c b{font-size:clamp(15px,4.3vw,19px);white-space:nowrap}}
+/* 일본어 모바일 정리 (2026-12-09 v3) */
+@media(max-width:560px){html[lang=ja] .logo-ja{display:none}html[lang=ja] .cta .btn{flex:1 1 100%;padding:14px 18px}html[lang=ja] .top .ja-long{display:none}}
