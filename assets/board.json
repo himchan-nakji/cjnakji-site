@@ -1,6 +1,6 @@
 {
   "dash": {
-    "updated": "2026-12-10T05:32",
+    "updated": "2026-12-10T08:27",
     "channels": [
       {
         "name": "홈페이지",
@@ -2978,6 +2978,41 @@
           "2026-12-10T05:32",
           "원본",
           "네이버 블로그 발행, 공개 글 본문·사진 7장·지도 확인"
+        ]
+      ]
+    },
+    {
+      "no": 104,
+      "t": "북인사이트 하루 3권 시작 · No.2~4 《오베라는 남자》《코칭력》《하루 5분 웃음 운동법》",
+      "kind": "웹페이지",
+      "cat": "홈페이지",
+      "at": "2026-12-10T08:27",
+      "img": "images/board/insight-20261210.jpg",
+      "status": "완료",
+      "desc": "2080스마트센터 북인사이트 듣기와 같은 형식으로 듣기 전용 페이지 신설(재생 위치 저장, -10초/+10초, 속도 0.8~2배, 들으면서 글로도 읽기, 다른 책 이야기). 음성은 2080과 같은 결의 구글 AI 여성 음성(Gemini TTS Achernar)으로 통일하고 1호 『사업의 철학』 음성도 교체. 오늘 3권 각 약 4분 해설·실제 책 표지 대표 이미지·서점 링크.",
+      "links": [
+        [
+          "북인사이트 듣기",
+          "https://cjnakji.kr/insight/#listening"
+        ],
+        [
+          "오베라는 남자 듣기",
+          "https://cjnakji.kr/insight/man-called-ove-listen.html"
+        ],
+        [
+          "코칭력 듣기",
+          "https://cjnakji.kr/insight/coaching-power-listen.html"
+        ],
+        [
+          "하루 5분 웃음 운동법 듣기",
+          "https://cjnakji.kr/insight/laugh-5min-listen.html"
+        ]
+      ],
+      "hist": [
+        [
+          "2026-12-10T08:27",
+          "원본",
+          "북인사이트 듣기 페이지 신설·2~4호 발행·음성 통일"
         ]
       ]
     }
