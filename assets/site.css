@@ -343,3 +343,29 @@ html[data-season=winter] .hero:before{background:linear-gradient(90deg,rgba(8,20
  html[data-season=winter] .hero:before{background:linear-gradient(180deg,#0b1a33 0,#0b1a33 calc(100% - 56vw - 48px),rgba(11,26,51,.5) calc(100% - 56vw - 22px),rgba(11,26,51,0) calc(100% - 56vw + 40px))}
  html[data-season=winter] .hero .grid{padding-top:56px;padding-bottom:calc(56vw + 18px)}
 }
+
+/* 일본어 페이지·언어 전환 (2026-12-09) */
+.langsw{margin-left:auto;text-decoration:none;font-size:13.5px;font-weight:700;padding:7px 13px;border-radius:99px;border:1.5px solid var(--primary);color:var(--primary);white-space:nowrap;line-height:1.2}
+.langsw:hover{background:var(--primary);color:#fff}
+@media(max-width:900px){.langsw{margin-right:2px}}
+html[lang=ja] body{font-family:'GmarketSans','Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic','YuGothic','Meiryo','Noto Sans JP',sans-serif;word-break:normal;line-break:strict;overflow-wrap:anywhere}
+html[lang=ja] [lang=ko]{word-break:keep-all}
+.logo-ja{display:block;font-size:10.5px;font-weight:500;color:var(--muted);letter-spacing:.02em;margin-top:-2px}
+html[lang=ja] .logo{flex-wrap:wrap;line-height:1.15}
+html[lang=ja] .menu a[lang=ko]{color:var(--muted)}
+.ko-sub{font-size:13px;color:var(--muted);margin:-4px 0 8px}
+.ko-name{display:block;font-size:13.5px;color:var(--muted);margin:2px 0 4px}
+.hot{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;margin-left:6px;vertical-align:middle;line-height:1.4}
+.hot.h0{background:#e6f4ea;color:#1e7a43}.hot.h1{background:#fff1d6;color:#a5620a}.hot.h2{background:#fde3df;color:#c2321d}
+.hot-guide{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;background:var(--soft);border-radius:14px;padding:12px 16px;margin-bottom:18px;font-size:14px}
+.hot-guide>b{margin-right:4px}.hot-guide>span:last-child{flex-basis:100%;color:var(--muted);font-size:13.5px}
+.jp-cat{scroll-margin-top:90px;margin-top:28px}
+.phr{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.phr div{background:#fff;border-radius:16px;padding:18px 18px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+.phr b{font-size:21px;color:var(--dark);line-height:1.35}.phr span{color:var(--muted);font-size:14.5px}
+@media(max-width:900px){.phr{grid-template-columns:1fr 1fr}}
+.taxi{max-width:760px;margin:auto;text-align:center;background:#fff;border:3px solid var(--primary);border-radius:24px;padding:28px 22px;box-shadow:var(--shadow)}
+.taxi small{display:block;color:var(--muted);font-size:14px;margin-bottom:8px}
+.taxi .t1{font-size:20px;margin:0 0 6px}.taxi b{display:block;font-size:clamp(30px,6vw,46px);color:var(--primary);line-height:1.25}
+.taxi .t2{font-size:clamp(19px,3.4vw,25px);font-weight:700;color:var(--dark);margin:10px 0 8px}.taxi span{font-size:18px;color:var(--muted)}
+.mapbox{border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}.mapbox iframe{display:block;width:100%;height:380px;border:0}
