@@ -165,7 +165,7 @@
       {
         "icon": "🏠",
         "h": "문을 두드리는 이웃이 삶을 바꿉니다",
-        "t": "옆집에 이사 온 <b>파르바네</b>는 오베가 문을 닫으려 해도 문지방에 발을 걸칩니다. 트레일러 후진, 사다리, 운전 연습… 귀찮은 부탁이 쌓이며 오베는 다시 <b>필요한 사람</b>이 됩니다. 첫 장면의 아이패드는 이웃집 일곱 살 아이에게 줄 선물이었습니다."
+        "t": "옆집에 이사 온 <b>파르바네</b>는 오베가 문을 닫으려 해도 문지방에 발을 걸칩니다. 트레일러 후진, 사다리, 운전 연습… 귀찮은 부탁이 하나씩 쌓이면서, 굳게 닫혀 있던 오베의 하루에 조금씩 <b>다른 사람의 자리</b>가 생겨납니다."
       }
     ],
     "quote": {
@@ -193,10 +193,10 @@
     ],
     "yes24": "https://www.yes24.com/product/goods/17932082",
     "coverId": "17932082",
-    "audio": "audio/man-called-ove.mp3",
+    "audio": "audio/man-called-ove-v2.mp3",
     "cover": "img/man-called-ove.jpg",
     "coverCredit": "책 표지는 예스24에 공개된 도서 이미지를 책 소개 목적으로 사용했습니다.",
-    "duration": 250.51,
+    "duration": 241.67,
     "voice": "Gemini TTS Achernar",
     "thumb": "img/man-called-ove-book.jpg"
   },
