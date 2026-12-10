@@ -1,6 +1,6 @@
 {
   "dash": {
-    "updated": "2026-12-11T06:02",
+    "updated": "2026-12-11T06:11",
     "channels": [
       {
         "name": "홈페이지",
@@ -3166,6 +3166,41 @@
           "2026-12-11T06:02",
           "원본",
           "사용자 \"둘 다 발행해\" 승인 후 발행, 공개 글 본문·사진 8장·지도 확인"
+        ]
+      ]
+    },
+    {
+      "no": 111,
+      "t": "북인사이트 No.5~7 《돈의 속성》《포노 사피엔스》《기브 앤 테이크》",
+      "kind": "웹페이지",
+      "cat": "홈페이지",
+      "at": "2026-12-11T06:11",
+      "img": "images/board/insight-20261211.jpg",
+      "status": "완료",
+      "desc": "하루 3권 자동 발행(12/11). 김승호 《돈의 속성》(스노우폭스북스), 최재붕 《포노 사피엔스》(쌤앤파커스), 애덤 그랜트 《기브 앤 테이크》(윤태준 옮김, 생각연구소). 각 책 한 줄 요약·이런 분께·핵심 3가지·책 속 한 줄·범창의 생각·오늘의 실천, 구글 AI 여성 음성(Gemini TTS Achernar) 해설 약 3분 30초와 대본, 실제 책 표지 대표 이미지·서점 링크.",
+      "links": [
+        [
+          "북인사이트 듣기",
+          "https://cjnakji.kr/insight/#listening"
+        ],
+        [
+          "돈의 속성 듣기",
+          "https://cjnakji.kr/insight/money-attributes-listen.html"
+        ],
+        [
+          "포노 사피엔스 듣기",
+          "https://cjnakji.kr/insight/phono-sapiens-listen.html"
+        ],
+        [
+          "기브 앤 테이크 듣기",
+          "https://cjnakji.kr/insight/give-and-take-listen.html"
+        ]
+      ],
+      "hist": [
+        [
+          "2026-12-11T06:11",
+          "원본",
+          "북인사이트 5~7호 발행(자동 루틴)"
         ]
       ]
     }
