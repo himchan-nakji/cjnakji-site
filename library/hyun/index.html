@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>현이의 서재</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1F3A5F">
+<title>현이서재</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1F3A5F">
 <link rel="icon" href="../../favicon.ico?v=nk1" sizes="any">
 <style>
 body{margin:0;background:#F6F1E7;font-family:'GmarketSans',sans-serif}
@@ -56,7 +56,7 @@ body{margin:0;background:#F6F1E7;font-family:'GmarketSans',sans-serif}
 @media print{.hy-top,.hy-tools,.bk-audio{display:none}body{background:#fff}}
 </style></head><body class="bk">
 <div class="hy-top"><div class="in"><a href="../../index.html">🐙 힘찬낙지명가</a><span><a class="bt" href="#" id="hyHome" hidden>서재 목록</a> <a class="bt" href="#" id="hyOut" hidden>잠그기</a></span></div></div>
-<div class="hy-wrap" id="app"><form class="hy-lock" id="lf"><div style="font-size:42px">📘</div><h1>현이의 서재</h1><p>장현(현이)의 개인 소책자 서재예요.<br>비밀번호(숫자 4자리)를 넣어 주세요.</p>
+<div class="hy-wrap" id="app"><form class="hy-lock" id="lf"><div style="font-size:42px">📘</div><h1>현이서재</h1><p>장현(현이)의 개인 소책자 서재예요.<br>비밀번호(숫자 4자리)를 넣어 주세요.</p>
 <input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password" aria-label="비밀번호"><button>서재 열기</button><div class="hy-err" id="err" role="status"></div></form></div>
 <script>
 (function(){
@@ -95,7 +95,7 @@ async function dec(url,pin){var r=await fetch(url+'?v='+Date.now(),{cache:'no-st
  var key=await C.deriveKey({name:'PBKDF2',salt:u8(j.salt),iterations:j.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
  return new Uint8Array(await C.decrypt({name:'AES-GCM',iv:u8(j.iv)},key,u8(j.ct)));}
 function list(){
- var h='<section class="hy-hero"><small style="color:#9fd8a9;font-weight:500">HYUN\'S LIBRARY</small><h1>현이의 서재</h1><p>마케터 장현이 읽고, 듣고, 직접 써 보는 책 소책자 모음이에요.</p></section><div class="hy-grid">';
+ var h='<section class="hy-hero"><small style="color:#9fd8a9;font-weight:500">HYUN\'S LIBRARY</small><h1>현이서재</h1><p>마케터 장현이 읽고, 듣고, 직접 써 보는 책 소책자 모음이에요.</p></section><div class="hy-grid">';
  D.books.forEach(function(x){h+='<a class="hy-card" href="#b/'+x.slug+'"><img src="'+e(x.slug)+'-cover.jpg" alt=""><div><small>No.'+x.no+' · '+e(x.made)+'</small><b>'+e(x.title)+'</b><small>'+e(x.author)+'</small></div></a>'});
  app.innerHTML=h+'</div><p class="hy-note">개인 공부용 소책자예요. 비밀번호를 다른 분께 알려 주지 마세요.</p>'; document.getElementById('hyHome').hidden=true;
 }
