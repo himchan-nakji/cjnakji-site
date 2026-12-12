@@ -32,6 +32,15 @@ body{background:#f7f3ec}
 .lb-q{background:#0f2a3d;color:#fff;border-radius:16px;padding:16px 20px;margin:10px 0;font-weight:700;line-height:1.7}.lb-q small{display:block;color:var(--gold);font-weight:500;margin-top:6px}
 .lb-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .lb-note{color:var(--muted);font-size:13px;margin-top:22px;text-align:center}
+.lb-toc{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}.lb-toc a{background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:14px;font-weight:700;text-decoration:none;color:var(--ink)}
+.lb-take{background:#fff4ea;border-radius:10px;padding:8px 12px;font-weight:700;font-size:16px!important;margin:6px 0 4px}
+.lb-ex{display:block;margin-top:6px;color:#1d6b6b;font-size:15px}
+.lb-terms{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}.lb-terms dt{font-weight:700;color:#1d4f5e}.lb-terms dd{margin:0;font-size:16px}
+.lb-qn{display:block;margin-top:6px;font-weight:400;font-size:15px;opacity:.85}
+.lb-ap>li{margin-bottom:10px}.lb-ap ul{margin:4px 0 0 18px}
+.lb-ck label{display:flex;gap:10px;align-items:flex-start;font-size:17px;padding:8px 0;border-bottom:1px dashed var(--line)}.lb-ck input{width:22px;height:22px;margin-top:4px;flex:none}
+.lb-tip{font-size:14px!important;color:var(--muted)}
+@media(max-width:700px){.lb-terms{grid-template-columns:1fr}.lb-terms dd{margin-bottom:6px}}
 @media(max-width:700px){.lb-head{grid-template-columns:90px 1fr}.lb-head img{width:90px}.lb-head h1{font-size:23px}.lb-ideas{grid-template-columns:1fr}.lb-hero h1{font-size:27px}}
 @media print{.lb-top,.lb-links,.lb-back,.lb-tool{display:none}body{background:#fff}}
 </style></head><body>
@@ -61,15 +70,27 @@ function list(q){
 }
 function detail(s){
   var x=D.books.find(function(b){return b.slug===s}); if(!x){location.hash='';return}
+  var sec=[]; function S(id,t,body){ if(body){ sec.push([id,t]); return '<section class="lb-sec" id="'+id+'"><h2>'+t+'</h2>'+body+'</section>'; } return ''; }
+  var ap=(x.apply||[]).map(function(a){ if(typeof a==='string') return '<li>'+e(a)+'</li>'; return '<li><b>'+e(a.h)+'</b><ul>'+(a.items||[]).map(function(t){return '<li>'+e(t)+'</li>'}).join('')+'</ul></li>'; }).join('');
+  var ck='lbck-'+x.slug, saved={}; try{saved=JSON.parse(localStorage.getItem(ck)||'{}')}catch(_){}
+  var body='';
+  body+=S('ov','📖 이 책은','<p>'+e(x.overview)+'</p>');
+  body+=S('pt','🗂 차례 따라 요약 <small style="font-size:14px;color:var(--muted)">('+(x.parts||[]).length+'개 장)</small>',(x.parts||[]).map(function(p,i){return '<details'+(i<1?' open':'')+'><summary>'+e(p.h)+'</summary><ul>'+(p.pts||[]).map(function(t){return '<li>'+e(t)+'</li>'}).join('')+'</ul>'+(p.take?'<p class="lb-take">👉 '+e(p.take)+'</p>':'')+'</details>'}).join('')+'<p class="lb-tip"><a href="#" id="lbAll">모든 장 펼치기 / 접기</a></p>');
+  body+=S('cs','📌 책 속 사례와 이야기',(x.cases||[]).length?'<div class="lb-ideas">'+x.cases.map(function(c){return '<div><b>'+e(c.h)+'</b>'+e(c.t)+'</div>'}).join('')+'</div>':'');
+  body+=S('ki','💡 핵심 개념','<div class="lb-ideas">'+(x.keyIdeas||[]).map(function(k){return '<div><b>'+e(k.h)+'</b>'+e(k.t)+(k.ex?'<span class="lb-ex">예) '+e(k.ex)+'</span>':'')+'</div>'}).join('')+'</div>');
+  body+=S('tm','📚 용어 풀이',(x.terms||[]).length?'<dl class="lb-terms">'+x.terms.map(function(t){return '<dt>'+e(t.w)+'</dt><dd>'+e(t.d)+'</dd>'}).join('')+'</dl>':'');
+  body+=S('qt','✍️ 기억할 문장',(x.quotes||[]).map(function(q){return '<div class="lb-q">“'+e(q.text)+'”<small>'+e(q.page)+'</small>'+(q.note?'<span class="lb-qn">'+e(q.note)+'</span>':'')+'</div>'}).join(''));
+  body+=S('ap','✅ 나의 적용','<ul class="lb-ap">'+ap+'</ul>');
+  body+=S('ck','☑️ 실천 점검표',(x.checklist||[]).length?'<div class="lb-ck">'+x.checklist.map(function(t,i){return '<label><input type="checkbox" data-i="'+i+'"'+(saved[i]?' checked':'')+'> '+e(t)+'</label>'}).join('')+'</div><p class="lb-tip">체크한 것은 이 기기에 저장돼요.</p>':'');
+  body+=S('qs','🗣 독서모임 질문','<ol>'+(x.questions||[]).map(function(t){return '<li>'+e(t)+'</li>'}).join('')+'</ol>');
+  body+=S('rl','📗 함께 읽으면 좋은 책',x.related?'<p>'+e(x.related)+'</p>':'');
   var h='<a class="lb-back" href="#">← 서재 목록</a><section class="lb-head"><img src="'+e(x.cover)+'" alt="'+e(x.title)+' 표지"><div><span class="n" style="color:#1d6b6b;font-weight:700">No.'+x.no+' · '+e(x.date)+'</span><h1>'+e(x.title)+'</h1><div class="m">'+e(x.author)+' 지음'+(x.translator?' · '+e(x.translator)+' 옮김':'')+' · '+e(x.publisher)+(x.year?' · '+e(x.year):'')+'</div><p class="lb-one">'+e(x.oneLine)+'</p></div></section>';
-  h+='<section class="lb-sec"><h2>📖 이 책은</h2><p>'+e(x.overview)+'</p></section>';
-  h+='<section class="lb-sec"><h2>🗂 차례 따라 요약</h2>'+(x.parts||[]).map(function(p,i){return '<details'+(i<1?' open':'')+'><summary>'+e(p.h)+'</summary><ul>'+p.pts.map(function(t){return '<li>'+e(t)+'</li>'}).join('')+'</ul></details>'}).join('')+'</section>';
-  h+='<section class="lb-sec"><h2>💡 핵심 개념</h2><div class="lb-ideas">'+(x.keyIdeas||[]).map(function(k){return '<div><b>'+e(k.h)+'</b>'+e(k.t)+'</div>'}).join('')+'</div></section>';
-  h+='<section class="lb-sec"><h2>✍️ 기억할 문장</h2>'+(x.quotes||[]).map(function(q){return '<div class="lb-q">“'+e(q.text)+'”<small>'+e(q.page)+'</small></div>'}).join('')+'</section>';
-  h+='<section class="lb-sec"><h2>✅ 나의 적용</h2><ul>'+(x.apply||[]).map(function(t){return '<li>'+e(t)+'</li>'}).join('')+'</ul></section>';
-  h+='<section class="lb-sec"><h2>🗣 독서모임 질문</h2><ol>'+(x.questions||[]).map(function(t){return '<li>'+e(t)+'</li>'}).join('')+'</ol></section>';
+  h+='<nav class="lb-toc">'+sec.map(function(a){return '<a href="#" data-go="'+a[0]+'">'+a[1].replace(/<small[sS]*</small>/,'')+'</a>'}).join('')+'</nav>'+body;
   h+='<div class="lb-links">'+(x.listen?'<a class="btn p" href="'+e(x.listen)+'">🎧 북인사이트 해설 듣기</a>':'')+(x.insight?'<a class="btn o" href="'+e(x.insight)+'">북인사이트 글</a>':'')+'<a class="btn o" href="#" onclick="window.print();return false">🖨 인쇄하기</a><a class="btn o" href="#">서재 목록</a></div><p class="lb-note">개인 공부용 요약본입니다. 책을 대신하지 않습니다.</p>';
   app.innerHTML=h; scrollTo(0,0);
+  app.querySelectorAll('[data-go]').forEach(function(a){a.onclick=function(){document.getElementById(a.dataset.go).scrollIntoView({behavior:'smooth'});return false;}});
+  var all=document.getElementById('lbAll'); if(all) all.onclick=function(){var ds=app.querySelectorAll('#pt details'),o=![].some.call(ds,function(d){return !d.open});ds.forEach(function(d){d.open=!o});return false;};
+  app.querySelectorAll('.lb-ck input').forEach(function(c){c.onchange=function(){saved[c.dataset.i]=c.checked;localStorage.setItem(ck,JSON.stringify(saved));}});
 }
 function route(){ if(!D) return; var m=location.hash.match(/^#b\/(.+)/); if(m) detail(decodeURIComponent(m[1])); else list(''); }
 async function tryPin(pin, silent){
