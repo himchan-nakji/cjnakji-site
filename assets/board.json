@@ -1,6 +1,6 @@
 {
   "dash": {
-    "updated": "2026-12-12T18:46",
+    "updated": "2026-12-12T18:51",
     "channels": [
       {
         "name": "홈페이지",
@@ -3439,6 +3439,33 @@
           "2026-12-12T18:46",
           "원본",
           "마스코트 지정·홈페이지 전체 교체"
+        ]
+      ]
+    },
+    {
+      "no": 121,
+      "t": "인스타 @sh.cookkook(신콕) 계정 분석 · ChatGPT·Gemini·메타뮤즈·Claude 4종 비교",
+      "kind": "보고서",
+      "cat": "인스타그램",
+      "at": "2026-12-12T18:51",
+      "img": "images/board/insta-sh-cookkook-report.jpg",
+      "status": "완료",
+      "desc": "서울·경기 맛집 계정 신콕(팔로워 23.5만, 게시물 2,730) 최근 릴스 16개 조회수와 12개 캡션·좋아요·댓글을 직접 모아 ChatGPT·Gemini·메타뮤즈(꼼꼼이)·Claude에 같은 질문으로 분석을 맡기고 비교. 평균 조회 9.6만, 조회 대비 좋아요 0.64%로 정보형 계정. 네 AI 모두 청주 매장 방문용 협찬은 우선순위 낮음, 대신 첫 줄 후킹·고정 캡션 틀·꿀팁 리스트형 릴스를 배울 점으로 꼽음.",
+      "links": [
+        [
+          "보고서 보기",
+          "https://cjnakji.kr/downloads/insta-sh-cookkook-report.html"
+        ],
+        [
+          "신콕 인스타",
+          "https://www.instagram.com/sh.cookkook/"
+        ]
+      ],
+      "hist": [
+        [
+          "2026-12-12T18:51",
+          "원본",
+          "인스타 계정 분석, AI 4종 비교 보고서 작성"
         ]
       ]
     }
