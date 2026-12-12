@@ -1,6 +1,6 @@
 {
   "dash": {
-    "updated": "2026-12-12T20:07",
+    "updated": "2026-12-13T06:20",
     "channels": [
       {
         "name": "홈페이지",
@@ -3561,6 +3561,41 @@
         [
           "낙지대장② 12/13 17:30",
           "https://youtube.com/shorts/_01bkRD9Ric"
+        ]
+      ]
+    },
+    {
+      "no": 125,
+      "t": "북인사이트 No.11~13 《무기가 되는 스토리》《다시, 책은 도끼다》《불편한 편의점》",
+      "kind": "웹페이지",
+      "cat": "홈페이지",
+      "at": "2026-12-13T06:20",
+      "img": "images/board/insight-20261213.jpg",
+      "status": "완료",
+      "desc": "하루 3권 자동 발행(12/13). 도널드 밀러 《무기가 되는 스토리》(이지연 옮김, 윌북), 박웅현 《다시, 책은 도끼다》(북하우스), 김호연 장편소설 《불편한 편의점》(나무옆의자). 각 책 한 줄 요약·이런 분께·핵심 3가지·책 속 한 줄·범창의 생각·오늘의 실천, 구글 AI 여성 음성(Gemini TTS Achernar) 해설 약 3분 40초~4분과 대본, 실제 책 표지 대표 이미지·서점 링크. 나의 서재(비밀번호)에 자세한 요약본 3권 추가.",
+      "links": [
+        [
+          "북인사이트 듣기",
+          "https://cjnakji.kr/insight/#listening"
+        ],
+        [
+          "무기가 되는 스토리 듣기",
+          "https://cjnakji.kr/insight/building-storybrand-listen.html"
+        ],
+        [
+          "다시, 책은 도끼다 듣기",
+          "https://cjnakji.kr/insight/book-axe-again-listen.html"
+        ],
+        [
+          "불편한 편의점 듣기",
+          "https://cjnakji.kr/insight/uncanny-convenience-store-listen.html"
+        ]
+      ],
+      "hist": [
+        [
+          "2026-12-13T06:20",
+          "원본",
+          "북인사이트 11~13호 발행(자동 루틴)"
         ]
       ]
     }
