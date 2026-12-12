@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>현이의 서재</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1F3A5F">
+<link rel="icon" href="../../favicon.ico?v=nk1" sizes="any">
+<style>
+body{margin:0;background:#F6F1E7;font-family:'GmarketSans',sans-serif}
+
+@font-face{font-family:'GmarketSans';font-weight:300;src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansLight.woff') format('woff');font-display:swap}
+@font-face{font-family:'GmarketSans';font-weight:500;src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');font-display:swap}
+@font-face{font-family:'GmarketSans';font-weight:700;src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');font-display:swap}
+.bk{--nv:#1F3A5F;--bl:#4A6FA5;--cr:#F6F1E7;--ac:#2BB24C;--ink:#1d2433;--mu:#6b7280;font-family:'GmarketSans',sans-serif;font-weight:500;color:var(--ink);line-height:1.85;font-size:15px;word-break:keep-all}
+.bk b,.bk h1,.bk h2,.bk h3{font-weight:700}
+.bk-cover{background:var(--nv);color:#fff;border-radius:22px;padding:28px 26px;display:flex;flex-direction:column;gap:22px;min-height:560px;justify-content:space-between;position:relative;overflow:hidden}
+.bk-cover:after{content:'';position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border:26px solid rgba(255,255,255,.08);border-radius:60px}
+.bk-cv-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.bk-tag{font-size:11px;letter-spacing:.12em;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:4px 10px;font-weight:500}
+.bk-cv-mid{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center}.bk-cv-mid img{width:150px;border-radius:6px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.bk-k{color:#9fd8a9;font-weight:500;font-size:13px;margin:0}.bk-cover h1{font-size:40px;margin:6px 0 8px;line-height:1.2;color:#fff}.bk-au{font-size:13px;opacity:.85;margin:0}
+.bk-one{margin:16px 0 0;font-size:17px;font-weight:500;border-left:4px solid var(--ac);padding-left:12px;line-height:1.6}
+.bk-cv-bot{display:flex;flex-direction:column;gap:2px;font-size:13px}.bk-cv-bot span{opacity:.7}
+.bk-sec{background:#fff;border:1px solid #e7e2d8;border-radius:20px;padding:24px 24px;margin-top:16px}
+.bk-sec h2{font-size:22px;margin:0 0 14px;color:var(--nv);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.bk-sec h2 span{font-size:13px;color:#fff;background:var(--bl);border-radius:8px;padding:3px 8px}.bk-sec h2 small{font-size:13px;color:var(--mu);font-weight:300}
+.bk-toc ol{list-style:none;padding:0;margin:0;columns:2;column-gap:20px}.bk-toc li{padding:7px 0;border-bottom:1px dashed #ddd;break-inside:avoid}.bk-toc a{color:var(--ink);text-decoration:none;font-weight:500}
+.bk-howto{background:var(--cr);border-radius:12px;padding:12px 14px;font-size:14px;margin:16px 0 0}
+.bk-audio{margin-top:16px;background:#eef3fb;border-radius:14px;padding:14px}.bk-audio audio{width:100%;margin-top:6px}
+.bk-lead{font-size:19px;font-weight:500;color:var(--nv);margin-top:0}
+.bk-part{border-top:1px solid #eee;padding:14px 0 6px;break-inside:avoid-page}.bk-part:first-of-type{border-top:0;padding-top:0}
+.bk-part h3{font-size:18px;margin:0 0 8px;color:var(--nv)}.bk-part h3 em,.bk-wb h3 em{font-style:normal;color:var(--ac);margin-right:8px;font-size:14px}
+.bk ul{padding-left:20px;margin:6px 0}.bk li{margin:5px 0}
+.bk-take{background:#fff4e5;border-radius:10px;padding:9px 13px;font-weight:500;margin:8px 0 4px}
+.bk-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bk-cards div{background:var(--cr);border-radius:14px;padding:14px 16px;break-inside:avoid}.bk-cards b{display:block;color:var(--nv);font-size:16px;margin-bottom:4px}.bk-cards p{margin:0;font-size:14px}
+.bk-ex{color:#1d6b6b;font-size:13.5px!important;margin-top:6px!important}
+.bk-terms{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:0}.bk-terms dt{font-weight:700;color:var(--bl)}.bk-terms dd{margin:0}
+.bk blockquote{margin:0 0 12px;background:var(--nv);color:#fff;border-radius:14px;padding:16px 18px;font-weight:500;line-height:1.7;break-inside:avoid}.bk blockquote cite{display:block;font-style:normal;color:#9fd8a9;font-size:12px;margin-top:6px}.bk blockquote small{display:block;font-weight:300;opacity:.85;font-size:13px;margin-top:4px}
+.bk-ap{margin-bottom:12px;break-inside:avoid}.bk-ap h3{font-size:17px;color:#fff;background:var(--bl);display:inline-block;border-radius:8px;padding:4px 10px;margin:4px 0}
+.bk-sub{color:var(--mu);margin-top:-6px}
+.bk-wb{border:2px solid #e3ebf5;border-radius:16px;padding:14px 16px;margin-bottom:12px;break-inside:avoid}.bk-wb h3{margin:0 0 6px;font-size:17px;color:var(--nv)}.bk-wb p{margin:4px 0}
+.bk-wq{font-weight:500;color:var(--bl)}.bk-line{border-bottom:1px solid #c9d3df;height:28px}
+.bk-ck label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed #ddd}.bk-ck input{width:20px;height:20px;margin-top:4px;flex:none}
+.bk-qs li{margin:8px 0}
+.bk-end{color:var(--mu);font-size:13px;text-align:center;margin-top:18px}
+@media(max-width:640px){.bk-cv-mid{grid-template-columns:1fr}.bk-cv-mid img{width:130px}.bk-cover h1{font-size:32px}.bk-cards{grid-template-columns:1fr}.bk-toc ol{columns:1}.bk-terms{grid-template-columns:1fr}.bk-sec{padding:20px 18px}}
+
+.hy-top{background:#1F3A5F;color:#fff}.hy-top .in{max-width:860px;margin:0 auto;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;font-family:'GmarketSans',sans-serif}
+.hy-top a{color:#fff;text-decoration:none;font-weight:700}.hy-top .bt{font-size:13px;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:6px 12px;font-weight:500}
+.hy-wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.hy-lock{max-width:400px;margin:60px auto;background:#fff;border-radius:24px;box-shadow:0 18px 40px rgba(31,58,95,.14);padding:32px 26px;text-align:center}
+.hy-lock h1{color:#1F3A5F;margin:8px 0}.hy-lock p{color:#6b7280;font-size:14px;line-height:1.7}
+.hy-lock input{font:inherit;font-size:26px;letter-spacing:.5em;text-align:center;width:100%;box-sizing:border-box;border:2px solid #e3ebf5;border-radius:16px;padding:12px;margin:16px 0 10px}
+.hy-lock button{font:inherit;font-weight:700;font-size:17px;width:100%;border:0;border-radius:16px;padding:14px;background:#1F3A5F;color:#fff;cursor:pointer}
+.hy-err{color:#c0392b;min-height:22px;margin-top:10px;font-size:14px}
+.hy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:16px}
+.hy-card{background:#fff;border-radius:18px;padding:14px;display:grid;grid-template-columns:64px 1fr;gap:12px;text-decoration:none;color:#1d2433;border:1px solid #e7e2d8}.hy-card img{width:64px;border-radius:6px}.hy-card b{display:block;color:#1F3A5F}.hy-card small{color:#6b7280}
+.hy-hero{background:#1F3A5F;color:#fff;border-radius:22px;padding:24px}.hy-hero h1{margin:4px 0;color:#fff}.hy-hero p{opacity:.85;margin:0;line-height:1.7}
+.hy-tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}.hy-tools a{background:#fff;border:1px solid #e7e2d8;border-radius:99px;padding:8px 14px;font-weight:500;color:#1F3A5F;text-decoration:none;font-size:14px}
+.hy-note{color:#6b7280;font-size:12px;text-align:center;margin-top:24px}
+@media print{.hy-top,.hy-tools,.bk-audio{display:none}body{background:#fff}}
+</style></head><body class="bk">
+<div class="hy-top"><div class="in"><a href="../../index.html">🐙 힘찬낙지명가</a><span><a class="bt" href="#" id="hyHome" hidden>서재 목록</a> <a class="bt" href="#" id="hyOut" hidden>잠그기</a></span></div></div>
+<div class="hy-wrap" id="app"><form class="hy-lock" id="lf"><div style="font-size:42px">📘</div><h1>현이의 서재</h1><p>장현(현이)의 개인 소책자 서재예요.<br>비밀번호(숫자 4자리)를 넣어 주세요.</p>
+<input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password" aria-label="비밀번호"><button>서재 열기</button><div class="hy-err" id="err" role="status"></div></form></div>
+<script>
+(function(){
+var D=null, PIN=null, app=document.getElementById('app'), audioCache={};
+function bkBody(x, opt){
+  opt = opt || {};
+  var E = function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+  var h = '';
+  // 표지
+  h += '<section class="bk-cover pg"><div class="bk-cv-top"><span class="bk-tag">HYUN\'S READING NOTE · No.01</span><span class="bk-tag">'+E(x.made||'')+'</span></div>'
+     + '<div class="bk-cv-mid"><img src="'+E(opt.cover||'cover.jpg')+'" alt="'+E(x.title)+' 표지"><div><p class="bk-k">현이를 위한 자세한 소책자</p><h1>'+E(x.title)+'</h1><p class="bk-au">'+E(x.author)+' 지음'+(x.translator?' · '+E(x.translator)+' 옮김':'')+'<br>'+E(x.publisher)+(x.year?' · '+E(x.year):'')+'</p><p class="bk-one">'+E(x.oneLine)+'</p></div></div>'
+     + '<div class="bk-cv-bot"><b>MORAUM PHASE를 준비하는 마케터 장현의 노트</b><span>책읽는 범창 서재에서 · 개인 공부용</span></div></section>';
+  // 차례
+  var toc = [['ov','이 책은'],['pt','장별 자세한 요약'],['cs','책 속 사례'],['ki','핵심 개념'],['tm','용어 풀이'],['qt','기억할 문장'],['ap','현이의 적용'],['wb','모라움페이즈 컨셉 워크북'],['ck','실천 점검표'],['qs','생각해 볼 질문'],['rl','함께 읽을 책']];
+  h += '<section class="bk-sec pg bk-toc"><h2><span>00</span>차례</h2><ol>'+toc.map(function(t,i){return '<li><a href="#bk-'+t[0]+'">'+String(i+1).padStart(2,'0')+'  '+t[1]+'</a></li>'}).join('')+'</ol>'
+     + (opt.audio?'<div class="bk-audio">'+opt.audio+'</div>':'')
+     + '<p class="bk-howto">이렇게 읽어요 · 처음엔 "이 책은"과 각 장의 👉 한 줄만 훑고, 두 번째엔 장별 요약을 천천히, 마지막엔 워크북 빈칸을 직접 채워 보세요.</p></section>';
+  h += '<section class="bk-sec" id="bk-ov"><h2><span>01</span>이 책은</h2><p class="bk-lead">'+E(x.oneLine)+'</p><p>'+E(x.overview)+'</p></section>';
+  h += '<section class="bk-sec pg" id="bk-pt"><h2><span>02</span>장별 자세한 요약 <small>'+(x.parts||[]).length+'개 장</small></h2>'
+     + (x.parts||[]).map(function(p,i){return '<article class="bk-part"><h3><em>'+String(i+1).padStart(2,'0')+'</em>'+E(p.h)+'</h3><ul>'+(p.pts||[]).map(function(t){return '<li>'+E(t)+'</li>'}).join('')+'</ul>'+(p.take?'<p class="bk-take">👉 '+E(p.take)+'</p>':'')+'</article>'}).join('')+'</section>';
+  h += '<section class="bk-sec pg" id="bk-cs"><h2><span>03</span>책 속 사례</h2><div class="bk-cards">'+(x.cases||[]).map(function(c){return '<div><b>'+E(c.h)+'</b><p>'+E(c.t)+'</p></div>'}).join('')+'</div></section>';
+  h += '<section class="bk-sec pg" id="bk-ki"><h2><span>04</span>핵심 개념</h2><div class="bk-cards">'+(x.keyIdeas||[]).map(function(k){return '<div><b>'+E(k.h)+'</b><p>'+E(k.t)+'</p>'+(k.ex?'<p class="bk-ex">예) '+E(k.ex)+'</p>':'')+'</div>'}).join('')+'</div></section>';
+  h += '<section class="bk-sec" id="bk-tm"><h2><span>05</span>용어 풀이</h2><dl class="bk-terms">'+(x.terms||[]).map(function(t){return '<dt>'+E(t.w)+'</dt><dd>'+E(t.d)+'</dd>'}).join('')+'</dl></section>';
+  h += '<section class="bk-sec pg" id="bk-qt"><h2><span>06</span>기억할 문장</h2>'+(x.quotes||[]).map(function(q){return '<blockquote>“'+E(q.text)+'”<cite>'+E(q.page)+'</cite>'+(q.note?'<small>'+E(q.note)+'</small>':'')+'</blockquote>'}).join('')+'</section>';
+  h += '<section class="bk-sec pg" id="bk-ap"><h2><span>07</span>현이의 적용</h2>'+(x.apply||[]).map(function(a){return '<div class="bk-ap"><h3>'+E(a.h)+'</h3><ul>'+(a.items||[]).map(function(t){return '<li>'+E(t)+'</li>'}).join('')+'</ul></div>'}).join('')+'</section>';
+  h += '<section class="bk-sec pg" id="bk-wb"><h2><span>08</span>모라움페이즈 컨셉 워크북</h2><p class="bk-sub">책의 방법을 그대로 따라 내 브랜드 컨셉을 직접 만들어 보는 빈칸 노트예요.</p>'+(x.workbook||[]).map(function(w,i){return '<div class="bk-wb"><h3><em>STEP '+(i+1)+'</em>'+E(w.step)+'</h3><p>'+E(w.guide)+'</p><p class="bk-wq">Q. '+E(w.prompt)+'</p><div class="bk-line"></div><div class="bk-line"></div><p class="bk-ex">예시) '+E(w.example)+'</p></div>'}).join('')+'</section>';
+  h += '<section class="bk-sec pg" id="bk-ck"><h2><span>09</span>실천 점검표</h2><div class="bk-ck">'+(x.checklist||[]).map(function(t,i){return '<label><input type="checkbox" data-i="'+i+'"> <span>'+E(t)+'</span></label>'}).join('')+'</div></section>';
+  h += '<section class="bk-sec" id="bk-qs"><h2><span>10</span>생각해 볼 질문</h2><ol class="bk-qs">'+(x.questions||[]).map(function(t){return '<li>'+E(t)+'</li>'}).join('')+'</ol></section>';
+  h += '<section class="bk-sec" id="bk-rl"><h2><span>11</span>함께 읽을 책</h2><p>'+E(x.related||'')+'</p><p class="bk-end">개인 공부용 요약 소책자예요. 책을 대신하지 않아요. 좋았던 장은 원문으로 꼭 다시 읽어 보세요.</p></section>';
+  return h;
+}
+function e(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function u8(b){return Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)})}
+async function dec(url,pin){var r=await fetch(url+'?v='+Date.now(),{cache:'no-store'});var j=await r.json();var C=crypto.subtle;
+ var base=await C.importKey('raw',new TextEncoder().encode('himchan-library:'+pin),'PBKDF2',false,['deriveKey']);
+ var key=await C.deriveKey({name:'PBKDF2',salt:u8(j.salt),iterations:j.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ return new Uint8Array(await C.decrypt({name:'AES-GCM',iv:u8(j.iv)},key,u8(j.ct)));}
+function list(){
+ var h='<section class="hy-hero"><small style="color:#9fd8a9;font-weight:500">HYUN\'S LIBRARY</small><h1>현이의 서재</h1><p>마케터 장현이 읽고, 듣고, 직접 써 보는 책 소책자 모음이에요.</p></section><div class="hy-grid">';
+ D.books.forEach(function(x){h+='<a class="hy-card" href="#b/'+x.slug+'"><img src="'+e(x.slug)+'-cover.jpg" alt=""><div><small>No.'+x.no+' · '+e(x.made)+'</small><b>'+e(x.title)+'</b><small>'+e(x.author)+'</small></div></a>'});
+ app.innerHTML=h+'</div><p class="hy-note">개인 공부용 소책자예요. 비밀번호를 다른 분께 알려 주지 마세요.</p>'; document.getElementById('hyHome').hidden=true;
+}
+function detail(s){
+ var x=D.books.find(function(b){return b.slug===s}); if(!x){location.hash='';return}
+ var au='<b>🎧 귀로 듣기</b> <small>약 '+e(x.audioMin||'')+'분 · 조금 빠른 속도</small><audio id="hyAu" controls preload="none"></audio><small id="hyAuMsg" style="color:#6b7280">불러오는 중…</small>';
+ app.innerHTML='<div class="hy-tools"><a href="#">← 서재 목록</a><a href="#" id="hyPrint">🖨 인쇄·PDF 저장</a></div>'+bkBody(x,{cover:x.slug+'-cover.jpg',audio:x.audio?au:''});
+ document.getElementById('hyHome').hidden=false; scrollTo(0,0);
+ document.getElementById('hyPrint').onclick=function(){print();return false};
+ var ck='hyck-'+x.slug, saved={}; try{saved=JSON.parse(localStorage.getItem(ck)||'{}')}catch(_){}
+ app.querySelectorAll('.bk-ck input').forEach(function(c){c.checked=!!saved[c.dataset.i];c.onchange=function(){saved[c.dataset.i]=c.checked;localStorage.setItem(ck,JSON.stringify(saved))}});
+ app.querySelectorAll('.bk-toc a').forEach(function(a){a.onclick=function(){var t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'});return false}});
+ if(x.audio){var el=document.getElementById('hyAu'),msg=document.getElementById('hyAuMsg');
+  (audioCache[x.slug]?Promise.resolve(audioCache[x.slug]):dec(x.audio,PIN).then(function(b){var u=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}));audioCache[x.slug]=u;return u}))
+  .then(function(u){el.src=u;el.playbackRate=1;msg.textContent='';}).catch(function(){msg.textContent='음성을 불러오지 못했어요. 새로고침해 주세요.'});}
+}
+function route(){if(!D)return;var m=location.hash.match(/^#b\/(.+)/);if(m)detail(decodeURIComponent(m[1]));else list();}
+async function tryPin(pin,silent){try{D=JSON.parse(new TextDecoder().decode(await dec('data.enc',pin)));PIN=pin;sessionStorage.setItem('hcHyun',pin);document.getElementById('hyOut').hidden=false;
+ if(!location.hash&&D.books.length===1)location.hash='#b/'+D.books[0].slug; route();}
+ catch(x){D=null;sessionStorage.removeItem('hcHyun');if(!silent)document.getElementById('err').textContent='비밀번호가 맞지 않아요. 다시 넣어 주세요.';}}
+document.getElementById('lf').addEventListener('submit',function(ev){ev.preventDefault();document.getElementById('err').textContent='여는 중…';tryPin(document.getElementById('pin').value.trim());});
+document.getElementById('hyOut').onclick=function(){sessionStorage.removeItem('hcHyun');location.hash='';location.reload();return false};
+document.getElementById('hyHome').onclick=function(){location.hash='';return false};
+window.addEventListener('hashchange',route);
+var s=sessionStorage.getItem('hcHyun'); if(s) tryPin(s,true);
+})();
+</script></body></html>
