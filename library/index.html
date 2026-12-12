@@ -85,7 +85,7 @@ function detail(s){
   body+=S('qs','🗣 독서모임 질문','<ol>'+(x.questions||[]).map(function(t){return '<li>'+e(t)+'</li>'}).join('')+'</ol>');
   body+=S('rl','📗 함께 읽으면 좋은 책',x.related?'<p>'+e(x.related)+'</p>':'');
   var h='<a class="lb-back" href="#">← 서재 목록</a><section class="lb-head"><img src="'+e(x.cover)+'" alt="'+e(x.title)+' 표지"><div><span class="n" style="color:#1d6b6b;font-weight:700">No.'+x.no+' · '+e(x.date)+'</span><h1>'+e(x.title)+'</h1><div class="m">'+e(x.author)+' 지음'+(x.translator?' · '+e(x.translator)+' 옮김':'')+' · '+e(x.publisher)+(x.year?' · '+e(x.year):'')+'</div><p class="lb-one">'+e(x.oneLine)+'</p></div></section>';
-  h+='<nav class="lb-toc">'+sec.map(function(a){return '<a href="#" data-go="'+a[0]+'">'+a[1].replace(/<small[sS]*</small>/,'')+'</a>'}).join('')+'</nav>'+body;
+  h+='<nav class="lb-toc">'+sec.map(function(a){return '<a href="#" data-go="'+a[0]+'">'+a[1].split('<small')[0]+'</a>'}).join('')+'</nav>'+body;
   h+='<div class="lb-links">'+(x.listen?'<a class="btn p" href="'+e(x.listen)+'">🎧 북인사이트 해설 듣기</a>':'')+(x.insight?'<a class="btn o" href="'+e(x.insight)+'">북인사이트 글</a>':'')+'<a class="btn o" href="#" onclick="window.print();return false">🖨 인쇄하기</a><a class="btn o" href="#">서재 목록</a></div><p class="lb-note">개인 공부용 요약본입니다. 책을 대신하지 않습니다.</p>';
   app.innerHTML=h; scrollTo(0,0);
   app.querySelectorAll('[data-go]').forEach(function(a){a.onclick=function(){document.getElementById(a.dataset.go).scrollIntoView({behavior:'smooth'});return false;}});
