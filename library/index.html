@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나의 서재 | 책읽는 범창</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0f2a3d">
+<link rel="icon" href="../favicon.ico?v=nk1" sizes="any"><link rel="stylesheet" href="../assets/site.css?v=20261209nav4">
+<style>
+body{background:#f7f3ec}
+.lb-top{background:#0f2a3d;color:#fff}.lb-top .in{max-width:1100px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.lb-top a{color:#fff;text-decoration:none;font-weight:700}.lb-top .bt{font-size:14px;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:7px 14px}
+.lb-wrap{max-width:1100px;margin:0 auto;padding:26px 18px 60px}
+.lb-lock{max-width:420px;margin:70px auto;background:#fff;border-radius:24px;box-shadow:0 18px 40px rgba(15,42,61,.12);padding:34px 28px;text-align:center}
+.lb-lock .ic{font-size:46px}.lb-lock h1{font-size:28px;margin:8px 0}.lb-lock p{color:var(--muted);font-size:15px}
+.lb-lock input{font:inherit;font-size:28px;letter-spacing:.5em;text-align:center;width:100%;border:2px solid var(--line);border-radius:16px;padding:14px;margin:18px 0 12px}
+.lb-lock button{font:inherit;font-weight:700;font-size:18px;width:100%;border:0;border-radius:16px;padding:15px;background:#e0573c;color:#fff;cursor:pointer}
+.lb-err{color:#c0392b;font-weight:700;min-height:22px;margin-top:10px}
+.lb-hero{background:linear-gradient(135deg,#0f2a3d,#1d4f5e 60%,#2a6b6b);color:#fff;border-radius:24px;padding:30px 28px;box-shadow:var(--shadow)}
+.lb-hero h1{color:#fff;font-size:34px;margin:6px 0}.lb-hero .k{color:var(--gold);font-weight:700;font-size:13px}.lb-hero p{opacity:.92;margin:6px 0 0}
+.lb-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.lb-stats span{background:rgba(255,255,255,.14);border-radius:99px;padding:7px 14px;font-weight:700;font-size:14px}
+.lb-tool{display:flex;gap:10px;margin:20px 0 14px}.lb-tool input{flex:1;font:inherit;font-size:17px;border:2px solid var(--line);border-radius:14px;padding:12px 16px;background:#fff}
+.lb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.lb-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:70px 1fr;gap:14px;text-decoration:none;color:inherit;box-shadow:0 6px 18px rgba(15,42,61,.06)}
+.lb-card:hover{border-color:#1d6b6b}.lb-card img{width:70px;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:#eee}
+.lb-card .n{font-size:12px;font-weight:700;color:#1d6b6b}.lb-card h3{font-size:17px;margin:2px 0 4px;line-height:1.35}.lb-card p{font-size:13px;color:var(--muted);margin:0}
+.lb-back{display:inline-block;margin-bottom:14px;font-weight:700;color:#1d6b6b;text-decoration:none}
+.lb-head{display:grid;grid-template-columns:130px 1fr;gap:22px;align-items:center;background:#fff;border-radius:22px;padding:22px;box-shadow:0 8px 24px rgba(15,42,61,.07)}
+.lb-head img{width:130px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.15)}.lb-head h1{font-size:30px;margin:4px 0}.lb-head .m{color:var(--muted);font-size:15px}
+.lb-one{font-size:19px;font-weight:700;border-left:6px solid #e0573c;padding:4px 0 4px 14px;margin:14px 0 0}
+.lb-sec{background:#fff;border-radius:20px;padding:22px 24px;margin-top:16px;border:1px solid var(--line)}
+.lb-sec h2{font-size:21px;margin:0 0 12px}.lb-sec p,.lb-sec li{font-size:17px;line-height:1.8}
+.lb-sec details{border-top:1px solid var(--line);padding:10px 0}.lb-sec details:first-of-type{border-top:0}
+.lb-sec summary{cursor:pointer;font-weight:700;font-size:18px}.lb-sec details ul{margin:8px 0 4px 20px}
+.lb-ideas{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.lb-ideas div{background:#f6f8f8;border-radius:14px;padding:14px 16px}.lb-ideas b{display:block;font-size:17px;margin-bottom:4px;color:#1d4f5e}
+.lb-q{background:#0f2a3d;color:#fff;border-radius:16px;padding:16px 20px;margin:10px 0;font-weight:700;line-height:1.7}.lb-q small{display:block;color:var(--gold);font-weight:500;margin-top:6px}
+.lb-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.lb-note{color:var(--muted);font-size:13px;margin-top:22px;text-align:center}
+@media(max-width:700px){.lb-head{grid-template-columns:90px 1fr}.lb-head img{width:90px}.lb-head h1{font-size:23px}.lb-ideas{grid-template-columns:1fr}.lb-hero h1{font-size:27px}}
+@media print{.lb-top,.lb-links,.lb-back,.lb-tool{display:none}body{background:#fff}}
+</style></head><body>
+<div class="lb-top"><div class="in"><a href="../index.html">🐙 힘찬낙지명가</a><span><a class="bt" href="../insight/">북인사이트</a> <a class="bt" id="lbOut" href="#" hidden>잠그기</a></span></div></div>
+<div class="lb-wrap" id="app">
+<form class="lb-lock" id="lf"><div class="ic">📚</div><h1>나의 서재</h1><p>책읽는 범창의 개인 서재입니다.<br>관리자 비밀번호(숫자 4자리)를 넣어 주세요.</p>
+<input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password" aria-label="비밀번호"><button>서재 열기</button><div class="lb-err" id="err" role="status"></div></form>
+</div>
+<script>
+(function(){
+var D=null, app=document.getElementById('app');
+function e(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function u8(b){return Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)})}
+async function open(pin){
+  var r=await fetch('data.enc?v='+Date.now(),{cache:'no-store'}); var j=await r.json(); var C=crypto.subtle;
+  var base=await C.importKey('raw',new TextEncoder().encode('himchan-library:'+pin),'PBKDF2',false,['deriveKey']);
+  var key=await C.deriveKey({name:'PBKDF2',salt:u8(j.salt),iterations:j.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  var pt=await C.decrypt({name:'AES-GCM',iv:u8(j.iv)},key,u8(j.ct)); return JSON.parse(new TextDecoder().decode(pt));
+}
+function list(q){
+  q=(q||'').trim(); var b=D.books.filter(function(x){return !q||(x.title+x.author+x.oneLine+(x.topic||'')).indexOf(q)>=0});
+  var h='<section class="lb-hero"><span class="k">MY LIBRARY · 책읽는 범창</span><h1>나의 서재</h1><p>읽은 책의 요약본을 모아 두는 나만의 책장입니다. 다시 펼쳐 보고, 가게와 수업에 꺼내 씁니다.</p><div class="lb-stats"><span>📚 '+D.books.length+'권</span><span>최근 '+e(D.books[0]?D.books[0].date:'')+'</span></div></section>';
+  h+='<div class="lb-tool"><input id="q" type="search" placeholder="책 제목, 지은이, 낱말로 찾기" value="'+e(q)+'"></div><div class="lb-grid">';
+  b.forEach(function(x){h+='<a class="lb-card" href="#b/'+x.slug+'"><img src="'+e(x.cover)+'" alt="" loading="lazy"><div><span class="n">No.'+x.no+' · '+e(x.date)+'</span><h3>'+e(x.title)+'</h3><p>'+e(x.author)+'</p></div></a>'});
+  h+='</div>'+(b.length?'':'<p class="lb-note">찾는 책이 없어요.</p>')+'<p class="lb-note">이 서재의 요약본은 개인 공부용입니다. 비밀번호를 다른 분께 알려 주지 마세요.</p>';
+  app.innerHTML=h; var qi=document.getElementById('q'); qi.oninput=function(){var p=qi.selectionStart; list(qi.value); var n=document.getElementById('q'); n.focus(); n.setSelectionRange(p,p);};
+}
+function detail(s){
+  var x=D.books.find(function(b){return b.slug===s}); if(!x){location.hash='';return}
+  var h='<a class="lb-back" href="#">← 서재 목록</a><section class="lb-head"><img src="'+e(x.cover)+'" alt="'+e(x.title)+' 표지"><div><span class="n" style="color:#1d6b6b;font-weight:700">No.'+x.no+' · '+e(x.date)+'</span><h1>'+e(x.title)+'</h1><div class="m">'+e(x.author)+' 지음'+(x.translator?' · '+e(x.translator)+' 옮김':'')+' · '+e(x.publisher)+(x.year?' · '+e(x.year):'')+'</div><p class="lb-one">'+e(x.oneLine)+'</p></div></section>';
+  h+='<section class="lb-sec"><h2>📖 이 책은</h2><p>'+e(x.overview)+'</p></section>';
+  h+='<section class="lb-sec"><h2>🗂 차례 따라 요약</h2>'+(x.parts||[]).map(function(p,i){return '<details'+(i<1?' open':'')+'><summary>'+e(p.h)+'</summary><ul>'+p.pts.map(function(t){return '<li>'+e(t)+'</li>'}).join('')+'</ul></details>'}).join('')+'</section>';
+  h+='<section class="lb-sec"><h2>💡 핵심 개념</h2><div class="lb-ideas">'+(x.keyIdeas||[]).map(function(k){return '<div><b>'+e(k.h)+'</b>'+e(k.t)+'</div>'}).join('')+'</div></section>';
+  h+='<section class="lb-sec"><h2>✍️ 기억할 문장</h2>'+(x.quotes||[]).map(function(q){return '<div class="lb-q">“'+e(q.text)+'”<small>'+e(q.page)+'</small></div>'}).join('')+'</section>';
+  h+='<section class="lb-sec"><h2>✅ 나의 적용</h2><ul>'+(x.apply||[]).map(function(t){return '<li>'+e(t)+'</li>'}).join('')+'</ul></section>';
+  h+='<section class="lb-sec"><h2>🗣 독서모임 질문</h2><ol>'+(x.questions||[]).map(function(t){return '<li>'+e(t)+'</li>'}).join('')+'</ol></section>';
+  h+='<div class="lb-links">'+(x.listen?'<a class="btn p" href="'+e(x.listen)+'">🎧 북인사이트 해설 듣기</a>':'')+(x.insight?'<a class="btn o" href="'+e(x.insight)+'">북인사이트 글</a>':'')+'<a class="btn o" href="#" onclick="window.print();return false">🖨 인쇄하기</a><a class="btn o" href="#">서재 목록</a></div><p class="lb-note">개인 공부용 요약본입니다. 책을 대신하지 않습니다.</p>';
+  app.innerHTML=h; scrollTo(0,0);
+}
+function route(){ if(!D) return; var m=location.hash.match(/^#b\/(.+)/); if(m) detail(decodeURIComponent(m[1])); else list(''); }
+async function tryPin(pin, silent){
+  try{ D=await open(pin); sessionStorage.setItem('hcLib',pin); document.getElementById('lbOut').hidden=false; route(); }
+  catch(x){ D=null; sessionStorage.removeItem('hcLib'); if(!silent) document.getElementById('err').textContent='비밀번호가 맞지 않아요. 다시 넣어 주세요.'; }
+}
+document.getElementById('lf').addEventListener('submit',function(ev){ev.preventDefault(); document.getElementById('err').textContent='여는 중…'; tryPin(document.getElementById('pin').value.trim());});
+document.getElementById('lbOut').onclick=function(){sessionStorage.removeItem('hcLib'); location.hash=''; location.reload(); return false;};
+window.addEventListener('hashchange',route);
+var s=sessionStorage.getItem('hcLib'); if(s) tryPin(s,true);
+})();
+</script></body></html>
