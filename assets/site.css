@@ -434,7 +434,7 @@ footer h4{font-size:17px}
 footer .copy{font-size:15px}
 .sticky a{font-size:17px}
 .duo figcaption{font-size:14px}
-@media(max-width:760px){.tbl th,.tbl td{font-size:16px}.tbl th{font-size:14px}}
+@media(max-width:760px){.tbl th,.tbl td{font-size:15.5px;padding:11px 5px}.tbl th{font-size:14px}html,body{overflow-x:clip}}
 /* 손님 화면에서 관리자 버튼 숨김 (2026-12-16) */
 .top .adm{display:none!important}
 .top{padding-right:14px;text-align:center}
