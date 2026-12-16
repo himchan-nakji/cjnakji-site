@@ -404,3 +404,37 @@ body.menu-open{overflow:hidden}
 /* 일본어 모바일 정리 (2026-12-09 v3) */
 @media(max-width:560px){html[lang=ja] .logo-ja{display:none}html[lang=ja] .cta{flex-wrap:wrap}html[lang=ja] .cta .btn{flex:1 1 100%;padding:14px 18px}html[lang=ja] .top .ja-long{display:none}}
 .top .nw{white-space:nowrap}
+
+/* 시니어 가독성: 본문 글씨 18px 기준 (2026-12-16 홈페이지 점검 반영) */
+body{font-size:18px}
+.lead{font-size:19px}
+.eyebrow{font-size:15px;letter-spacing:.04em}
+.top{font-size:14px}
+.btn{font-size:17px}
+.chips span{font-size:15px}
+.hero .lede{font-size:19px}
+.strip small{font-size:15px;opacity:.85}
+.strip em{font-size:15px}
+.card p{font-size:18px}
+.card .pr small{font-size:15px}
+.occ p{font-size:18px}
+.pills span{font-size:18px}
+.kv div{font-size:18px}
+.note{font-size:17px}
+.steps p{font-size:17px}
+.tbl th,.tbl td{font-size:17px}
+.tbl th{font-size:15px}
+.gal span{font-size:16px}
+.lb p{font-size:17px}
+.nv-desc{font-size:17px;line-height:1.5}
+.nv-name{font-size:19px;line-height:1.35}
+.nv-price{font-size:17px}
+footer{font-size:16px}
+footer h4{font-size:17px}
+footer .copy{font-size:15px}
+.sticky a{font-size:17px}
+.duo figcaption{font-size:14px}
+@media(max-width:760px){.tbl th,.tbl td{font-size:16px}.tbl th{font-size:14px}}
+/* 손님 화면에서 관리자 버튼 숨김 (2026-12-16) */
+.top .adm{display:none!important}
+.top{padding-right:14px;text-align:center}
