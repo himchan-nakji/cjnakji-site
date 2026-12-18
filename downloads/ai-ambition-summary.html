@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영상 정리 - 당신의 야망이 AI의 병목이다 (애디 오스마니)</title>
+<style>
+@font-face{font-family:'GM';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');font-weight:400}
+@font-face{font-family:'GM';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');font-weight:700}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#f4f1ea;font-family:'GM','Malgun Gothic',sans-serif;color:#1a1a1a}
+.top{background:#1d4e89;color:#fff;display:flex;align-items:center;gap:14px;padding:12px 26px;font-size:26px;font-weight:700}
+.top .ttl{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top button,.bot button{font:inherit;font-weight:700;cursor:pointer;border:0}
+.top button{font-size:22px;background:#fff;color:#1d4e89;border-radius:12px;padding:8px 16px}
+.stage{display:flex;justify-content:center}
+.card{width:min(1100px,100%);background:#fff;margin:0 auto 24px;padding:22px 48px 26px;border-radius:0 0 14px 14px}
+.no{display:inline-block;background:#1d4e89;color:#fff;font-size:24px;font-weight:700;border-radius:30px;padding:6px 18px;margin-bottom:10px}
+h1{font-size:42px;line-height:1.4;margin:6px 0 16px;word-break:keep-all}
+h2{font-size:36px;line-height:1.4;margin:4px 0 16px;color:#1d4e89;word-break:keep-all}
+p{font-size:29px;line-height:1.7;margin:0 0 14px;word-break:keep-all}
+.li{font-size:28px;line-height:1.6;margin:0 0 12px;padding:12px 20px;background:#f6f8fc;border-left:8px solid #1d4e89;border-radius:8px;word-break:keep-all}
+.key{font-size:31px;line-height:1.6;margin:14px 0 0;padding:16px 22px;background:#fff6d6;border-radius:14px;font-weight:700;word-break:keep-all}
+b{color:#b3261e}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.toc span,.toc button{font:inherit;font-size:22px;text-align:left;padding:8px 14px;border-radius:10px;border:3px solid #1d4e89;background:#fff;color:#222}
+.toc button{cursor:pointer}
+.bot{display:none}
+/* 스크립트가 켜졌을 때만 책장 넘기기 */
+body.sl{overflow:hidden;height:100vh;display:flex;flex-direction:column}
+body.sl .stage{flex:1;overflow:auto}
+body.sl .card{display:none;margin:0;border-radius:0}
+body.sl .card.on{display:block}
+body.sl .bot{display:flex;gap:18px;padding:12px 26px;background:#fff;border-top:3px solid #ddd}
+.bot button{flex:1;font-size:34px;padding:16px;border-radius:18px}
+.prev{background:#e9e4da;color:#333}.next{background:#1d4e89;color:#fff}
+.bot button:disabled,.top button:disabled{opacity:.35}
+</style></head>
+<body>
+<div class="top"><span id="pn">영상 정리</span><span class="ttl">클로드코드 엔지니어 애디 오스마니 "당신의 야망이 AI의 병목이다"</span><button id="tp">◀ 이전</button><button id="tn">다음 ▶</button><button id="home">처음으로</button></div>
+<div class="stage" id="stage">
+
+<div class="card">
+<span class="no">한눈에 보기</span>
+<h1>AI가 일을 못하는 게 아니라,<br>우리가 맡기는 일이 너무 작다</h1>
+<p>크게 맡기되, 결과는 <b>꼭 꼼꼼히 확인</b>하라는 이야기입니다.</p>
+<div class="li">글쓴이: <b>애디 오스마니</b>. 구글 크롬 개발 14년, 2026년 9월부터 앤트로픽 클로드코드 팀 엔지니어</div>
+<div class="li">2026년 12월 1일 X에 올린 글, 6일 만에 조회수 약 800만</div>
+<div class="toc">
+<button data-go="1">1. 왜 내 일은 그대로일까</button>
+<button data-go="2">2. 작은 일에나 쓸 만하다는 착각</button>
+<button data-go="3">3. AI도 실력을 낮춰 말한다</button>
+<button data-go="4">4. 엉터리도 같이 늘어난다</button>
+<button data-go="5">5. 나는 몇 배로 쓰고 있나</button>
+<button data-go="6">6. 석 달짜리 일을 3일에</button>
+<button data-go="7">7. 새 사장이 온다면</button>
+<button data-go="8">8. 불가능 목록 적어 두기</button>
+<button data-go="9">마무리</button>
+<button data-go="10">범창님께 적용한다면</button>
+</div>
+</div>
+
+<div class="card">
+<span class="no">1</span>
+<h2>AI를 쓰는데 왜 내 일은 그대로일까</h2>
+<p>100여 년 전 공장들은 증기기관을 전기모터로 바꿨지만, <b>기계 배치는 그대로</b> 둬서 생산성이 별로 오르지 않았습니다.</p>
+<p>1920년대에 기계마다 모터를 달고 작업 흐름에 맞게 <b>배치를 바꾸자</b> 그제야 확 달라졌습니다.</p>
+<div class="li">전기모터 = AI, 기계 배치 = 우리가 일하는 방식</div>
+<div class="li">2시간 보고서를 AI로 30분에 끝내도, 남은 시간에 또 보고서만 쓰면 속도만 빨라진 것</div>
+<div class="key">10% 개선보다 10배 개선이 오히려 쉬울 때가 많다. 10배를 목표로 하면 처음부터 다시 생각하게 되니까요.</div>
+</div>
+
+<div class="card">
+<span class="no">2</span>
+<h2>"AI는 작은 일에나 쓸 만하다"는 착각</h2>
+<p>작은 일만 맡기니까 <b>작은 일 하는 모습만</b> 보게 됩니다.</p>
+<div class="li">신입에게 복사만 시키면, 기획서를 쓸 수 있는지 알 수 없는 것과 같습니다.</div>
+<div class="li">진행자도 메일 다듬기, 회의록 요약만 시키다가 <b>1인 사업 전체</b>를 맡겨 보니 기대 이상이었다고 합니다.</div>
+<div class="key">제목의 "야망"은 거창한 꿈이 아니라<br>AI에게 주는 목표의 크기입니다.</div>
+</div>
+
+<div class="card">
+<span class="no">3</span>
+<h2>AI도 자기 실력을 낮춰 말한다</h2>
+<p>큰 계획을 물으면 "1주차 기획, 2주차 개발, 3주차 테스트"라고 답하지만, 실제로 시키면 <b>몇 분 만에</b> 끝내기도 합니다. 사람이 쓴 글로 배워서 사람 기준의 시간을 따라 말하는 겁니다.</p>
+<p>넘어야 할 벽 두 가지: <b>나의 의심</b>("AI가 할 수 있을까?")과 <b>AI의 겸손</b>("저는 여기까지만…")</p>
+<div class="li">① 생각보다 훨씬 큰 목표를 준다</div>
+<div class="li">② 넘으면 안 되는 선을 분명히 정한다</div>
+<div class="li">③ 어디서 끝나는지 정해 준다</div>
+<div class="li">④ 과정은 적지 말고 <b>목적지만 주고 길은 AI가 찾게</b> 한다</div>
+</div>
+
+<div class="card">
+<span class="no">4</span>
+<h2>크게 맡기면 엉터리도 같이 늘어난다</h2>
+<p>겉은 그럴듯한데 속은 엉망인 결과물을 <b>"슬롭"</b>이라 부릅니다. 만드는 비용이 2년 전보다 1,000배 싸졌습니다. 인쇄술 이후처럼 이제는 <b>만들기보다 고르기</b>가 더 어렵습니다.</p>
+<p>목표는 그냥 10배가 아니라 <b>"검증된 10배"</b>입니다.</p>
+<div class="li">① 제대로 만들어졌나 ② 세상에 내놓을 가치가 있나 ③ 아니다 싶으면 버린다</div>
+<div class="key">AI가 그럴듯한 기능 50개를 가져왔을 때, "내 책임으로 내놓겠다"고 할 수 있는 개수가 진짜 내 속도입니다.</div>
+</div>
+
+<div class="card">
+<span class="no">5</span>
+<h2>나는 지금 AI를 몇 배로 쓰고 있을까</h2>
+<p>"이 일의 비용이 10배 싸지면 나는 뭘 할까?"를 물어보세요.</p>
+<div class="li"><b>2~5배</b> = 손이 빨라진 것 · <b>10배</b> = 계획이 바뀌는 것 · <b>100배</b> = 회사가 바뀌는 것</div>
+<p>대부분 2배 단계인데 10배라고 착각합니다. 확인 장치 없이 일을 잔뜩 맡기니 엉터리가 쌓입니다.</p>
+<div class="li">확인 장치: ① 좋은 결과의 기준을 글로 적기 ② 그 기준으로 자동 점검 ③ 되돌려 보낸 비율 세기</div>
+<div class="key">바로 10배로 가도 되지만, 확인은 절대 건너뛰지 말 것!</div>
+</div>
+
+<div class="card">
+<span class="no">6</span>
+<h2>석 달짜리 일, 왜 3일에는 안 될까</h2>
+<p>예상 기간을 <b>30으로 나눠</b> 보세요. 석 달이면 3일, 한 달이면 하루. 정말 그렇게 끝내라는 게 아니라 <b>"무엇이 막고 있나?"</b>로 질문을 바꾸라는 뜻입니다.</p>
+<div class="li">① 진짜 장애물: 부서별 승인 → 오늘 바로 요청</div>
+<div class="li">② 오래된 습관: 초안을 회의 3번 돌리기 → 과감히 줄이기</div>
+<div class="li">③ 빠진 점검: 좋은 자료 고르는 체크리스트 → 미리 만들기</div>
+<div class="key">일을 늦춘 건 만드는 시간이 아니라 그 주변 일들. 엠파이어스테이트 빌딩도 계획 덕분에 13개월 만에 지었습니다.</div>
+</div>
+
+<div class="card">
+<span class="no">7</span>
+<h2>새 사장이 온다면 뭐부터 바꿀까</h2>
+<p>1985년 위기의 인텔. "새 사장이 오면 뭘 할까?" → "메모리 사업을 접겠지." → "그럼 우리가 직접 하자." 그렇게 인텔은 컴퓨터 두뇌를 만드는 회사가 됐습니다.</p>
+<div class="key">"더 빨리 할까?" 대신<br>"오늘 처음 시작한다면 뭘 만들까?"</div>
+<p style="margin-top:14px">단, 만들기 쉬워졌다고 다 만들지는 마세요. <b>만드는 비용은 줄었지만 책임지는 비용은 그대로</b>입니다.</p>
+<div class="li">실험할 땐 미리 정하기: ① 유지 기준(30일 뒤 15%가 매주 쓰면 유지) ② 정리 날짜</div>
+</div>
+
+<div class="card">
+<span class="no">8</span>
+<h2>못 해낸 일은 "불가능 목록"에 적어 둔다</h2>
+<p>AI가 실패한 일을 한 파일에 적어 두세요.</p>
+<div class="li">AI 모델은 몇 달마다 바뀝니다. 석 달 뒤엔 될 가능성이 큽니다.</div>
+<div class="li">새 모델이 나오면 목록의 일을 <b>더 자세히 설명해서</b> 다시 맡겨 봅니다.</div>
+<div class="key">불가능해 보였던 일 중 상당수는<br>설명이 부족했던 것입니다.</div>
+</div>
+
+<div class="card">
+<span class="no">마무리</span>
+<h2>계획부터 다시 짜 보자</h2>
+<p>지금 업무 계획도 시간과 돈이 많이 들던 시절에 만들어졌습니다. <b>"오늘 처음부터 짠다면 똑같이 짤까?"</b> 아니라면 거기서 시작합니다.</p>
+<div class="li">마구 쓰라는 게 아니라, AI 실력을 가장 잘 보여 줄 <b>큰 일 하나만</b> 골라 시작하기</div>
+<div class="li">"이거 줄여 줘"와 "이 일 전체를 맡으려면 뭐가 필요해?"는 같은 AI라도 결과가 완전히 다름</div>
+<div class="key">크게 맡기기와 꼼꼼한 확인은 꼭 함께 갑니다.</div>
+</div>
+
+<div class="card">
+<span class="no">적용</span>
+<h2>범창님께 적용한다면</h2>
+<div class="li"><b>블로그·쇼츠·카드뉴스</b>: 이미 큰 단위로 맡기는 10배 단계. 다음은 확인 장치. 인기글 점검, 사진 안내 문구 금지 같은 규칙이 바로 "좋은 결과의 기준"입니다.</div>
+<div class="li"><b>힘찬낙지명가</b>: "새 사장이 온다면 가게에서 뭘 먼저 바꿀까?"를 AI 경영참모에게 물어보기</div>
+<div class="li"><b>스마트폰 강의</b>: "큰 일을 맡기되, 마지막 확인은 내가 한다"로 쉽게 전하기</div>
+<div class="li"><b>불가능 목록</b>: AI로 안 됐던 일을 적어 두고 새 모델마다 다시 시켜 보기</div>
+<div class="key" style="text-align:center">여기까지가 정리의 끝입니다.</div>
+</div>
+
+</div>
+<div class="bot"><button class="prev" id="pv">◀ 이전</button><button class="next" id="nx">다음 ▶</button></div>
+<script>
+(function(){
+var cards=[].slice.call(document.querySelectorAll('.card')),stg=document.getElementById('stage'),i=0;
+document.body.classList.add('sl');
+function show(n){i=Math.max(0,Math.min(cards.length-1,n));cards.forEach(function(c,k){c.classList.toggle('on',k===i);c.style.zoom=1});
+var c=cards[i];if(c.scrollHeight>stg.clientHeight){c.style.zoom=Math.max(0.55,(stg.clientHeight-4)/c.scrollHeight)}
+stg.scrollTop=0;document.getElementById('pn').textContent=(i+1)+' / '+cards.length+' 쪽';
+document.getElementById('pv').disabled=document.getElementById('tp').disabled=i===0;
+document.getElementById('nx').disabled=document.getElementById('tn').disabled=i===cards.length-1;window.__cur=i;}
+[].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.onclick=function(){show(+b.getAttribute('data-go'))}});
+document.getElementById('pv').onclick=document.getElementById('tp').onclick=function(){show(i-1)};
+document.getElementById('nx').onclick=document.getElementById('tn').onclick=function(){show(i+1)};
+document.getElementById('home').onclick=function(){show(0)};
+document.onkeydown=function(e){if(e.key==='ArrowRight'||e.key==='PageDown')show(i+1);if(e.key==='ArrowLeft'||e.key==='PageUp')show(i-1)};
+addEventListener('resize',function(){show(i)});
+window.__show=show;window.__pages=cards.length;show(0);
+if(document.fonts)document.fonts.ready.then(function(){show(i)});
+})();
+</script>
+</body></html>
