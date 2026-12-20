@@ -51,10 +51,10 @@ body{background:#f7f3ec}
 </div>
 <script>
 (function(){
-var D=null, app=document.getElementById('app');
+globalThis.D=null, app=document.getElementById('app');
 function e(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function u8(b){return Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)})}
-async function open(pin){
+globalThis.open = async function open(pin){
   var r=await fetch('data.enc?v='+Date.now(),{cache:'no-store'}); var j=await r.json(); var C=crypto.subtle;
   var base=await C.importKey('raw',new TextEncoder().encode('himchan-library:'+pin),'PBKDF2',false,['deriveKey']);
   var key=await C.deriveKey({name:'PBKDF2',salt:u8(j.salt),iterations:j.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
@@ -93,13 +93,13 @@ function detail(s){
   app.querySelectorAll('.lb-ck input').forEach(function(c){c.onchange=function(){saved[c.dataset.i]=c.checked;localStorage.setItem(ck,JSON.stringify(saved));}});
 }
 function route(){ if(!D) return; var m=location.hash.match(/^#b\/(.+)/); if(m) detail(decodeURIComponent(m[1])); else list(''); }
-async function tryPin(pin, silent){
+globalThis.tryPin = async function tryPin(pin, silent){
   try{ D=await open(pin); sessionStorage.setItem('hcLib',pin); document.getElementById('lbOut').hidden=false; route(); }
   catch(x){ D=null; sessionStorage.removeItem('hcLib'); if(!silent) document.getElementById('err').textContent='비밀번호가 맞지 않아요. 다시 넣어 주세요.'; }
 }
 document.getElementById('lf').addEventListener('submit',function(ev){ev.preventDefault(); document.getElementById('err').textContent='여는 중…'; tryPin(document.getElementById('pin').value.trim());});
 document.getElementById('lbOut').onclick=function(){sessionStorage.removeItem('hcLib'); location.hash=''; location.reload(); return false;};
 window.addEventListener('hashchange',route);
-var s=sessionStorage.getItem('hcLib'); if(s) tryPin(s,true);
+globalThis.s=sessionStorage.getItem('hcLib'); if(s) tryPin(s,true);
 })();
 </script></body></html>
