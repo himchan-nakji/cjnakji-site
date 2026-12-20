@@ -140,7 +140,7 @@ a{color:inherit}
 <script>
 (function(){
 var P={setL:79000,setM:59000,gopL:69000,gopM:49000,haesin:119000};
-var n=8, pick=0, plans=[];
+var n=8, pick=0, plans=[];var SRC=(new URLSearchParams(location.search).get('src')||'').replace(/[^a-z0-9_-]/gi,'').slice(0,20);var SRCK={blog:'블로그',place:'플레이스',daangn:'당근',insta:'인스타',sms:'문자',qr:'매장QR',home:'홈 팝업',group:'단체 페이지',kakao:'카톡',youtube:'유튜브'};
 function won(v){return v.toLocaleString('ko-KR')+'원'}
 function per(v){var x=Math.round(v/n/100)*100;return '1인 약 '+x.toLocaleString('ko-KR')+'원'}
 function build(){
@@ -163,12 +163,12 @@ function build(){
   document.getElementById('plans').innerHTML=h;
   document.getElementById('num').textContent=n;
   [].forEach.call(document.querySelectorAll('#quick button'),function(b){b.classList.toggle('on',+b.dataset.n===n)});
-  var body='[총무님 한 장 보고 문의]\n날짜:\n시간:\n인원: '+n+'명\n메뉴: '+plans[pick].sms+'\n이름/연락처:';
+  var body='[총무님 한 장'+(SRCK[SRC]?'·'+SRCK[SRC]:'')+' 보고 문의]\n날짜:\n시간:\n인원: '+n+'명\n메뉴: '+plans[pick].sms+'\n이름/연락처:';
   document.getElementById('sms').href='sms:01034009846?body='+encodeURIComponent(body);
 }
-function shareText(){var p=plans[pick];return '[모임 장소 제안] 청주 사창동 힘찬낙지명가\n인원: '+n+'명\n추천: '+p.t+' ('+p.d+')\n예상: 약 '+won(p.sum)+' ('+per(p.sum)+', 음료 별도)\n주소: 청주시 서원구 예체로67번길 62\n예약: 043-267-1006\n자세히 보기: https://cjnakji.kr/chongmu.html'}
+function shareText(){var p=plans[pick];return '[모임 장소 제안] 청주 사창동 힘찬낙지명가\n인원: '+n+'명\n추천: '+p.t+' ('+p.d+')\n예상: 약 '+won(p.sum)+' ('+per(p.sum)+', 음료 별도)\n주소: 청주시 서원구 예체로67번길 62\n예약: 043-267-1006\n자세히 보기: https://cjnakji.kr/chongmu.html?src=kakao'}
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2600)}
-function ev(name){try{gtag('event',name,{people:n,plan:plans[pick]&&plans[pick].sms})}catch(e){}}
+function ev(name){try{gtag('event',name,{people:n,plan:plans[pick]&&plans[pick].sms,src:SRC||'direct'})}catch(e){}}
 function doShare(){
   var txt=shareText(); ev('chongmu_share');
   if(navigator.share){navigator.share({title:'모임 장소 제안 · 힘찬낙지명가',text:txt}).catch(function(){});return}
@@ -185,7 +185,7 @@ document.getElementById('share2').onclick=doShare;
 document.getElementById('call').onclick=function(){ev('chongmu_call')};
 document.getElementById('call2').onclick=function(){ev('chongmu_call')};
 document.getElementById('sms').onclick=function(){ev('chongmu_sms')};
-var q=parseInt(new URLSearchParams(location.search).get('n'),10); if(q>0&&q<=60) n=q;
+var q=parseInt(new URLSearchParams(location.search).get('n'),10); if(q>0&&q<=60) n=q;try{gtag('event','chongmu_view',{src:SRC||'direct'})}catch(e){}
 build();
 })();
 </script>
