@@ -1,6 +1,6 @@
 {
   "dash": {
-    "updated": "2026-12-20T22:19",
+    "updated": "2026-12-20T22:48",
     "channels": [
       {
         "name": "홈페이지",
@@ -5198,6 +5198,34 @@
         [
           "텍스트 파일",
           "https://cjnakji.kr/downloads/ai-brief-20261220.txt"
+        ]
+      ]
+    },
+    {
+      "no": 191,
+      "t": "1월 신년회 단체 예약 20건 캠페인 꾸러미 (블로그 초안·채널 문구·QR 안내판·예약 기록표)",
+      "kind": "웹페이지",
+      "cat": "홍보",
+      "at": "2026-12-20T22:48",
+      "img": "images/board/newyear-campaign-20261220.jpg",
+      "status": "승인 대기",
+      "desc": "AI 가게 설명서를 붙여 \"신년회 단체 예약 20건, 필요한 건 다 만들어, 나는 승인만\" 요청으로 만든 캠페인. ① 블로그 「청주 신년회 장소｜힘찬낙지명가 연포탕+산낙지볶음 세트, 총무님 인원별 한 상」(1,895자, 사진 9장, baSeoCheck 9개 통과, queue/20261226_세트_신년회총무, 12/26 10:00 발행 제안, 승인 대기) ② 플레이스·당근·인스타·단골 문자 A/B·쇼츠 대본·전화 한마디·상단 띠 문구 변경안 ③ 매장용 QR 안내판 A5(QR → chongmu.html?src=qr, 읽기 확인) ④ 예약 기록표 A4 가로(목표 20칸, 출처 동그라미) ⑤ 총무님용 한 장에 채널별 출처 추적(src → 구글 애널리틱스 이벤트, 문자 머리말에 채널 이름). 추가 광고비 0원.",
+      "links": [
+        [
+          "캠페인 꾸러미",
+          "https://cjnakji.kr/downloads/newyear-campaign-20261220.html"
+        ],
+        [
+          "QR 안내판(A5)",
+          "https://cjnakji.kr/downloads/newyear-qr-a5-20261220.html"
+        ],
+        [
+          "예약 기록표(A4)",
+          "https://cjnakji.kr/downloads/newyear-reservation-log-20261220.html"
+        ],
+        [
+          "총무님용 한 장",
+          "https://cjnakji.kr/chongmu.html"
         ]
       ]
     }
