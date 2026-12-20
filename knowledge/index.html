@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2080지식센터 서재</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0f2a3d">
+<link rel="icon" href="../favicon.ico?v=nk1" sizes="any"><link rel="stylesheet" href="../assets/site.css?v=20261216sr2">
+<style>
+body{background:#f4f1ea;font-size:17px}
+.kc-top{background:#0f2a3d;color:#fff}.kc-top .in{max-width:1120px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.kc-top a{color:#fff;text-decoration:none;font-weight:700}.kc-top .bt{font-size:15px;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:8px 15px;display:inline-block;margin:2px 0}
+.kc-brand{font-size:20px}.kc-brand b{color:#f3c969}
+.kc-wrap{max-width:1120px;margin:0 auto;padding:24px 18px 70px}
+.kc-lock{max-width:440px;margin:60px auto;background:#fff;border-radius:26px;box-shadow:0 18px 40px rgba(15,42,61,.12);padding:36px 28px;text-align:center}
+.kc-lock .ic{font-size:50px}.kc-lock h1{font-size:30px;margin:8px 0}.kc-lock p{color:var(--muted);font-size:17px}
+.kc-lock input{font:inherit;font-size:30px;letter-spacing:.5em;text-align:center;width:100%;border:2px solid var(--line);border-radius:16px;padding:14px;margin:18px 0 12px}
+.kc-lock button{font:inherit;font-weight:700;font-size:20px;width:100%;border:0;border-radius:16px;padding:16px;background:#e0573c;color:#fff;cursor:pointer}
+.kc-err{color:#c0392b;font-weight:700;min-height:24px;margin-top:10px}
+.kc-hero{background:linear-gradient(135deg,#0f2a3d,#1d4f5e 60%,#2a6b6b);color:#fff;border-radius:26px;padding:32px 28px;box-shadow:var(--shadow)}
+.kc-hero h1{color:#fff;font-size:36px;margin:6px 0}.kc-hero .k{color:#f3c969;font-weight:700;font-size:14px;letter-spacing:.06em}.kc-hero p{opacity:.93;margin:8px 0 0;font-size:18px;line-height:1.7}
+.kc-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.kc-stats span{background:rgba(255,255,255,.15);border-radius:99px;padding:8px 15px;font-weight:700;font-size:15px}
+.kc-today{margin:24px 0 6px;font-size:23px;color:#0f2a3d}
+.kc-shelf{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.kc-shelf button{font:inherit;font-weight:700;font-size:16px;border:2px solid var(--line);background:#fff;border-radius:99px;padding:9px 16px;cursor:pointer;color:#0f2a3d}
+.kc-shelf button.on{background:#0f2a3d;color:#fff;border-color:#0f2a3d}
+.kc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.kc-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;grid-template-columns:78px 1fr;gap:14px;text-decoration:none;color:inherit;box-shadow:0 6px 18px rgba(15,42,61,.06)}
+.kc-card:hover{border-color:#1d6b6b}.kc-card img{width:78px;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:#e9e4da}
+.kc-fl{display:inline-block;font-size:13px;font-weight:700;color:#fff;border-radius:99px;padding:3px 10px}
+.kc-card h3{font-size:19px;margin:6px 0 4px;line-height:1.35}.kc-card p{font-size:15px;color:var(--muted);margin:0}
+.kc-back{display:inline-block;margin-bottom:14px;font-weight:700;font-size:17px;color:#1d6b6b;text-decoration:none}
+.kc-head{display:grid;grid-template-columns:150px 1fr;gap:22px;background:#fff;border-radius:24px;padding:22px;box-shadow:0 8px 24px rgba(15,42,61,.07)}
+.kc-head img{width:150px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.15);background:#e9e4da}
+.kc-head h1{font-size:30px;margin:8px 0 6px;line-height:1.3}.kc-head .m{color:var(--muted);font-size:16px}
+.kc-one{font-size:19px;font-weight:700;color:#0f2a3d;border-left:4px solid #f3c969;padding-left:12px;margin:14px 0 0;line-height:1.6}
+.kc-why{background:#fbf6ea;border-radius:18px;padding:18px 20px;margin:18px 0;font-size:18px;line-height:1.75}
+.kc-ver{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.kc-ver span{background:#e8f3f0;color:#1d5f55;font-weight:700;font-size:14px;border-radius:99px;padding:6px 12px}
+.kc-btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.kc-btns a{font-weight:700;font-size:18px;text-decoration:none;border-radius:16px;padding:14px 20px;background:#0f2a3d;color:#fff}.kc-btns a.o{background:#fff;color:#0f2a3d;border:2px solid #0f2a3d}
+.kc-sec{background:#fff;border-radius:22px;padding:20px 22px;margin:16px 0;box-shadow:0 6px 18px rgba(15,42,61,.05)}.kc-sec h2{font-size:23px;margin:0 0 12px}
+.kc-ch{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px dashed var(--line);font-size:18px}
+.kc-ch .no{flex:none;width:34px;height:34px;border-radius:50%;background:#0f2a3d;color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+.kc-ch .t{flex:1;font-weight:700;color:#0f2a3d;text-decoration:none}.kc-ch .a{flex:none;font-weight:700;font-size:15px;text-decoration:none;border-radius:99px;padding:8px 14px;background:#e0573c;color:#fff}
+.kc-ch .w{flex:none;font-size:14px;color:var(--muted)}
+.kc-read{background:#fff;border-radius:22px;padding:26px 24px;box-shadow:0 6px 18px rgba(15,42,61,.06)}
+.kc-read h2{font-size:27px;line-height:1.4;border-bottom:3px solid #f3c969;padding-bottom:10px}.kc-read h3{font-size:22px;color:#1d6b6b;margin:26px 0 8px}
+.kc-read p{font-size:20px;line-height:1.95;margin:0 0 16px;word-break:keep-all}.kc-read blockquote{margin:18px 0;padding:14px 18px;background:#fbf6ea;border-left:5px solid #e0573c;font-size:20px;line-height:1.8;font-weight:700}
+.kc-pn{display:flex;justify-content:space-between;gap:10px;margin:22px 0}.kc-pn a{flex:1;text-align:center;font-weight:700;font-size:19px;text-decoration:none;border-radius:16px;padding:16px;background:#0f2a3d;color:#fff}.kc-pn a.off{visibility:hidden}
+.kc-sel{font:inherit;font-size:17px;padding:10px;border-radius:12px;border:2px solid var(--line);width:100%;margin-bottom:14px}
+.kc-note{font-size:14px;color:var(--muted);margin-top:22px}
+@media(max-width:700px){.kc-head{grid-template-columns:96px 1fr}.kc-head img{width:96px}.kc-head h1{font-size:24px}.kc-hero h1{font-size:28px}.kc-read p{font-size:19px}}
+</style></head><body>
+<div class="kc-top"><div class="in"><a class="kc-brand" href="./"><b>2080</b>지식센터 서재</a><span><a class="bt" href="../library/">나의 서재</a> <a class="bt" href="../index.html">홈</a> <a class="bt" id="kcOut" href="#" hidden>잠그기</a></span></div></div>
+<div class="kc-wrap" id="app">
+<form class="kc-lock" id="lf"><div class="ic">🏛️</div><h1>2080지식센터</h1><p>꼭 읽어야 할 책을 분야별로 모은<br>핵심요약 소책자 서재입니다.<br>비밀번호(숫자 4자리)를 넣어 주세요.</p>
+<input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password" aria-label="비밀번호"><button>서재 열기</button><div class="kc-err" id="err" role="status"></div></form>
+</div>
+<script>
+(function(){
+var D=null, PIN=null, TX={}, SH='all', app=document.getElementById('app');
+var COL={F01:'#7a4fa0',F02:'#e0573c',F03:'#d4881c',F04:'#2f7d4f',F05:'#1d4f7a',F06:'#c23b6b',F07:'#1d6b8b',F08:'#6b7a1d',F09:'#7a5a3a',F10:'#2a8a7a'};
+function e(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function u8(b){return Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)})}
+async function dec(url,pin){
+  var r=await fetch(url+'?v='+Date.now(),{cache:'no-store'}); var j=await r.json(); var C=crypto.subtle;
+  var base=await C.importKey('raw',new TextEncoder().encode('himchan-library:'+pin),'PBKDF2',false,['deriveKey']);
+  var key=await C.deriveKey({name:'PBKDF2',salt:u8(j.salt),iterations:j.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  var pt=await C.decrypt({name:'AES-GCM',iv:u8(j.iv)},key,u8(j.ct)); return JSON.parse(new TextDecoder().decode(pt));
+}
+function dl(id){return 'https://drive.google.com/file/d/'+id+'/view?authuser=1'}
+function card(x){return '<a class="kc-card" href="#b/'+x.slug+'"><img src="'+e(x.cover||'')+'" alt="" loading="lazy"><div><span class="kc-fl" style="background:'+(COL[x.fieldId]||'#1d4f5e')+'">'+e(x.field)+'</span><h3>'+e(x.title)+'</h3><p>'+e(x.author)+'</p><p>'+e(x.date)+' · '+(x.day?x.day+'일차':'')+'</p></div></a>'}
+function list(){
+  var b=D.books.filter(function(x){return SH==='all'||x.fieldId===SH});
+  var last=D.books.length?D.books[0].date:'';
+  var h='<section class="kc-hero"><span class="k">2080 KNOWLEDGE CENTER</span><h1>2080지식센터 서재</h1><p>꼭 읽어야 할 책을 열 가지 분야에서 하루 한 권씩 골라, 50쪽 핵심요약 소책자와 장별 오디오북으로 만들어 모읍니다. 챗GPT와 제미나이가 함께 고르고 교차검증했습니다.</p><div class="kc-stats"><span>📚 '+D.books.length+'권</span><span>🗂 10개 분야</span><span>최근 '+e(last)+'</span></div></section>';
+  var td=D.books.filter(function(x){return x.date===last});
+  if(SH==='all'&&td.length){h+='<h2 class="kc-today">오늘의 소책자 ('+e(last)+')</h2><div class="kc-grid">'+td.map(card).join('')+'</div>';}
+  h+='<div class="kc-shelf"><button data-s="all" class="'+(SH==='all'?'on':'')+'">전체</button>'+D.fields.map(function(f){var n=D.books.filter(function(x){return x.fieldId===f.id}).length;return '<button data-s="'+f.id+'" class="'+(SH===f.id?'on':'')+'">'+e(f.name)+' '+n+'</button>'}).join('')+'</div>';
+  h+='<div class="kc-grid">'+b.map(card).join('')+'</div>'+(b.length?'':'<p class="kc-note">이 분야는 아직 소책자가 없어요.</p>');
+  h+='<p class="kc-note">이 서재의 소책자와 오디오북은 개인 공부용입니다. 책을 대신하지 않으며, 비밀번호를 다른 분께 알려 주지 마세요.</p>';
+  app.innerHTML=h; scrollTo(0,0);
+  app.querySelectorAll('[data-s]').forEach(function(t){t.onclick=function(){SH=t.dataset.s;list();}});
+}
+function detail(s){
+  var x=D.books.find(function(b){return b.slug===s}); if(!x){location.hash='';return}
+  var by=e(x.author)+(x.translator?' · '+e(x.translator)+' 옮김':'')+(x.publisher?' · '+e(x.publisher):'');
+  var h='<a class="kc-back" href="#">← 서재 목록</a><section class="kc-head"><img src="'+e(x.cover||'')+'" alt="'+e(x.title)+' 표지"><div><span class="kc-fl" style="background:'+(COL[x.fieldId]||'#1d4f5e')+'">'+e(x.field)+'</span><h1>'+e(x.title)+'</h1><div class="m">'+by+'</div><p class="kc-one">'+e(x.oneLine)+'</p></div></section>';
+  h+='<div class="kc-ver">'+(x.rank?'<span>챗GPT 추천 '+e(x.rank.gpt||'-')+'</span><span>제미나이 추천 '+e(x.rank.gem||'-')+'</span>':'')+(x.verified?'<span>✔ 내용 교차검증: '+e(x.verified)+'</span>':'')+(x.pdf&&x.pdf.pages?'<span>A5 '+x.pdf.pages+'쪽</span>':'')+'</div>';
+  if(x.why) h+='<div class="kc-why"><b>왜 꼭 읽어야 할까요?</b><br>'+e(x.why)+'</div>';
+  h+='<div class="kc-btns"><a href="#r/'+x.slug+'/0">📖 바로 읽기</a>'+(x.pdf&&x.pdf.id?'<a class="o" href="'+dl(x.pdf.id)+'" target="_blank" rel="noopener">📘 소책자 PDF</a>':'')+(x.audioFolder?'<a class="o" href="https://drive.google.com/drive/u/1/folders/'+e(x.audioFolder)+'" target="_blank" rel="noopener">🎧 오디오북 폴더</a>':'')+'</div>';
+  h+='<section class="kc-sec"><h2>🎧 장별로 읽고 듣기</h2>'+(x.chapters||[]).map(function(c,i){return '<div class="kc-ch"><span class="no">'+(i+1)+'</span><a class="t" href="#r/'+x.slug+'/'+i+'">'+e(c.t)+'</a>'+(c.audio?'<a class="a" href="'+dl(c.audio)+'" target="_blank" rel="noopener">▶ 듣기</a>':'<span class="w">오디오 준비 중</span>')+'</div>'}).join('')+'</section>';
+  if(x.companions&&x.companions.length) h+='<section class="kc-sec"><h2>📎 함께 활용한 요약본</h2><p>'+x.companions.map(e).join('<br>')+'</p></section>';
+  h+='<p class="kc-note">개인 공부용 핵심요약입니다. 책을 대신하지 않습니다.</p>';
+  app.innerHTML=h; scrollTo(0,0);
+}
+async function reader(s,i){
+  var x=D.books.find(function(b){return b.slug===s}); if(!x){location.hash='';return}
+  app.innerHTML='<p style="font-size:20px">소책자를 여는 중…</p>';
+  try{ if(!TX[s]) TX[s]=await dec('b/'+s+'.enc',PIN); }catch(_){ app.innerHTML='<p>본문을 열지 못했어요.</p>'; return; }
+  var ch=TX[s].chapters; i=Math.max(0,Math.min(ch.length-1,i|0)); var c=ch[i];
+  var h='<a class="kc-back" href="#b/'+s+'">← '+e(x.title)+'</a><select class="kc-sel" id="sel">'+ch.map(function(k,j){return '<option value="'+j+'"'+(j===i?' selected':'')+'>'+(j+1)+'. '+e(k.t)+'</option>'}).join('')+'</select>';
+  var nav='<div class="kc-pn"><a class="'+(i>0?'':'off')+'" href="#r/'+s+'/'+(i-1)+'">◀ 앞 장</a><a class="'+(i<ch.length-1?'':'off')+'" href="#r/'+s+'/'+(i+1)+'">다음 장 ▶</a></div>';
+  var au=x.chapters&&x.chapters[i]&&x.chapters[i].audio;
+  h+='<article class="kc-read"><h2>'+e(c.t)+'</h2>'+(au?'<p><a style="display:inline-block;font-weight:700;font-size:18px;text-decoration:none;border-radius:99px;padding:10px 18px;background:#e0573c;color:#fff" href="'+dl(au)+'" target="_blank" rel="noopener">▶ 이 장 오디오 듣기</a></p>':'')+c.html+'</article>'+nav;
+  app.innerHTML=h; scrollTo(0,0);
+  document.getElementById('sel').onchange=function(){location.hash='#r/'+s+'/'+this.value;};
+}
+function route(){ if(!D) return; var m=location.hash.match(/^#b\/(.+)/), r=location.hash.match(/^#r\/([^/]+)\/(\d+)/); if(r) reader(decodeURIComponent(r[1]),+r[2]); else if(m) detail(decodeURIComponent(m[1])); else list(); }
+async function tryPin(pin, silent){
+  try{ D=await dec('data.enc',pin); PIN=pin; sessionStorage.setItem('hcLib',pin); document.getElementById('kcOut').hidden=false; route(); }
+  catch(x){ D=null; if(!silent){ sessionStorage.removeItem('hcLib'); document.getElementById('err').textContent='비밀번호가 맞지 않아요. 다시 넣어 주세요.'; } }
+}
+document.getElementById('lf').addEventListener('submit',function(ev){ev.preventDefault(); document.getElementById('err').textContent='여는 중…'; tryPin(document.getElementById('pin').value.trim());});
+document.getElementById('kcOut').onclick=function(){sessionStorage.removeItem('hcLib'); location.hash=''; location.reload(); return false;};
+window.addEventListener('hashchange',route);
+var s=sessionStorage.getItem('hcLib'); if(s) tryPin(s,true);
+})();
+</script></body></html>
