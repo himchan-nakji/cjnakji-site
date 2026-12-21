@@ -51,16 +51,16 @@ body{background:#f7f3ec}
 </div>
 <script>
 (function(){
-globalThis.D=null, app=document.getElementById('app');
-function e(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-function u8(b){return Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)})}
+globalThis.D =null, app=document.getElementById('app');
+globalThis.e = function e(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+globalThis.u8 = function u8(b){return Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)})}
 globalThis.open = async function open(pin){
   var r=await fetch('data.enc?v='+Date.now(),{cache:'no-store'}); var j=await r.json(); var C=crypto.subtle;
   var base=await C.importKey('raw',new TextEncoder().encode('himchan-library:'+pin),'PBKDF2',false,['deriveKey']);
   var key=await C.deriveKey({name:'PBKDF2',salt:u8(j.salt),iterations:j.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
   var pt=await C.decrypt({name:'AES-GCM',iv:u8(j.iv)},key,u8(j.ct)); return JSON.parse(new TextDecoder().decode(pt));
 }
-function list(q){
+globalThis.list = function list(q){
   q=(q||'').trim(); var b=D.books.filter(function(x){return !q||(x.title+x.author+x.oneLine+(x.topic||'')).indexOf(q)>=0});
   var h='<section class="lb-hero"><span class="k">MY LIBRARY · 책읽는 범창</span><h1>나의 서재</h1><p>읽은 책의 요약본을 모아 두는 나만의 책장입니다. 다시 펼쳐 보고, 가게와 수업에 꺼내 씁니다.</p><div class="lb-stats"><span>📚 '+D.books.length+'권</span><span>최근 '+e(D.books[0]?D.books[0].date:'')+'</span></div></section>';
   h+='<div class="lb-tool"><input id="q" type="search" placeholder="책 제목, 지은이, 낱말로 찾기" value="'+e(q)+'"></div><div class="lb-grid">';
@@ -68,7 +68,7 @@ function list(q){
   h+='</div>'+(b.length?'':'<p class="lb-note">찾는 책이 없어요.</p>')+'<p class="lb-note">이 서재의 요약본은 개인 공부용입니다. 비밀번호를 다른 분께 알려 주지 마세요.</p>';
   app.innerHTML=h; var qi=document.getElementById('q'); qi.oninput=function(){var p=qi.selectionStart; list(qi.value); var n=document.getElementById('q'); n.focus(); n.setSelectionRange(p,p);};
 }
-function detail(s){
+globalThis.detail = function detail(s){
   var x=D.books.find(function(b){return b.slug===s}); if(!x){location.hash='';return}
   var sec=[]; function S(id,t,body){ if(body){ sec.push([id,t]); return '<section class="lb-sec" id="'+id+'"><h2>'+t+'</h2>'+body+'</section>'; } return ''; }
   var ap=(x.apply||[]).map(function(a){ if(typeof a==='string') return '<li>'+e(a)+'</li>'; return '<li><b>'+e(a.h)+'</b><ul>'+(a.items||[]).map(function(t){return '<li>'+e(t)+'</li>'}).join('')+'</ul></li>'; }).join('');
@@ -92,7 +92,7 @@ function detail(s){
   var all=document.getElementById('lbAll'); if(all) all.onclick=function(){var ds=app.querySelectorAll('#pt details'),o=![].some.call(ds,function(d){return !d.open});ds.forEach(function(d){d.open=!o});return false;};
   app.querySelectorAll('.lb-ck input').forEach(function(c){c.onchange=function(){saved[c.dataset.i]=c.checked;localStorage.setItem(ck,JSON.stringify(saved));}});
 }
-function route(){ if(!D) return; var m=location.hash.match(/^#b\/(.+)/); if(m) detail(decodeURIComponent(m[1])); else list(''); }
+globalThis.route = function route(){ if(!D) return; var m=location.hash.match(/^#b\/(.+)/); if(m) detail(decodeURIComponent(m[1])); else list(''); }
 globalThis.tryPin = async function tryPin(pin, silent){
   try{ D=await open(pin); sessionStorage.setItem('hcLib',pin); document.getElementById('lbOut').hidden=false; route(); }
   catch(x){ D=null; sessionStorage.removeItem('hcLib'); if(!silent) document.getElementById('err').textContent='비밀번호가 맞지 않아요. 다시 넣어 주세요.'; }
@@ -100,6 +100,6 @@ globalThis.tryPin = async function tryPin(pin, silent){
 document.getElementById('lf').addEventListener('submit',function(ev){ev.preventDefault(); document.getElementById('err').textContent='여는 중…'; tryPin(document.getElementById('pin').value.trim());});
 document.getElementById('lbOut').onclick=function(){sessionStorage.removeItem('hcLib'); location.hash=''; location.reload(); return false;};
 window.addEventListener('hashchange',route);
-globalThis.s=sessionStorage.getItem('hcLib'); if(s) tryPin(s,true);
+globalThis.s =sessionStorage.getItem('hcLib'); if(s) tryPin(s,true);
 })();
 </script></body></html>
