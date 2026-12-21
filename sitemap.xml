@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://cjnakji.kr/</loc><lastmod>2026-12-12</lastmod></url>
-<url><loc>https://cjnakji.kr/menu.html</loc><lastmod>2026-12-07</lastmod></url>
-<url><loc>https://cjnakji.kr/group.html</loc><lastmod>2026-12-07</lastmod></url>
+<url><loc>https://cjnakji.kr/</loc><lastmod>2026-12-21</lastmod></url>
+<url><loc>https://cjnakji.kr/menu.html</loc><lastmod>2026-12-21</lastmod></url>
+<url><loc>https://cjnakji.kr/group.html</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://cjnakji.kr/story.html</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://cjnakji.kr/gallery.html</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://cjnakji.kr/game.html</loc><lastmod>2026-12-14</lastmod></url>
@@ -62,5 +62,6 @@
   <url><loc>https://cjnakji.kr/insight/how-to-win-friends.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://cjnakji.kr/insight/how-to-win-friends-listen.html</loc><lastmod>2026-12-21</lastmod></url>
 <url><loc>https://cjnakji.kr/jeongdok/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://cjnakji.kr/chongmu.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://cjnakji.kr/chongmu.html</loc><lastmod>2026-12-21</lastmod></url>
+<url><loc>https://cjnakji.kr/yeonmal.html</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>
