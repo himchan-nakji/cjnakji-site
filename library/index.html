@@ -51,7 +51,7 @@ body{background:#f7f3ec}
 </div>
 <script>
 (function(){
-globalThis.D =null, app=document.getElementById('app');
+var D=null, app=document.getElementById('app');
 globalThis.e = function e(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 globalThis.u8 = function u8(b){return Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)})}
 globalThis.open = async function open(pin){
@@ -100,6 +100,6 @@ globalThis.tryPin = async function tryPin(pin, silent){
 document.getElementById('lf').addEventListener('submit',function(ev){ev.preventDefault(); document.getElementById('err').textContent='여는 중…'; tryPin(document.getElementById('pin').value.trim());});
 document.getElementById('lbOut').onclick=function(){sessionStorage.removeItem('hcLib'); location.hash=''; location.reload(); return false;};
 window.addEventListener('hashchange',route);
-globalThis.s =sessionStorage.getItem('hcLib'); if(s) tryPin(s,true);
+var s=sessionStorage.getItem('hcLib'); if(s) tryPin(s,true);
 })();
 </script></body></html>
