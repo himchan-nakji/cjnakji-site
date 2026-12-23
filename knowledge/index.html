@@ -69,7 +69,7 @@ function list(){
   var last=D.books.length?D.books[0].date:'';
   var h='<section class="kc-hero"><span class="k">2080 KNOWLEDGE CENTER</span><h1>2080지식센터 서재</h1><p>꼭 읽어야 할 책을 열 가지 분야에서 하루 한 권씩 골라, 50쪽 핵심요약 소책자와 장별 오디오북으로 만들어 모읍니다. 챗GPT와 제미나이가 함께 고르고 교차검증했습니다.</p><div class="kc-stats"><span>📚 '+D.books.length+'권</span><span>🗂 10개 분야</span><span>최근 '+e(last)+'</span></div></section>';
   var td=D.books.filter(function(x){return x.date===last});
-  if(SH==='all'&&td.length){h+='<h2 class="kc-today">오늘의 소책자 ('+e(last)+')</h2><div class="kc-grid">'+td.map(card).join('')+'</div>';}
+  if(SH==='all'&&td.length&&td.length<D.books.length){h+='<h2 class="kc-today">오늘의 소책자 ('+e(last)+')</h2><div class="kc-grid">'+td.map(card).join('')+'</div>';}
   h+='<div class="kc-shelf"><button data-s="all" class="'+(SH==='all'?'on':'')+'">전체</button>'+D.fields.map(function(f){var n=D.books.filter(function(x){return x.fieldId===f.id}).length;return '<button data-s="'+f.id+'" class="'+(SH===f.id?'on':'')+'">'+e(f.name)+' '+n+'</button>'}).join('')+'</div>';
   h+='<div class="kc-grid">'+b.map(card).join('')+'</div>'+(b.length?'':'<p class="kc-note">이 분야는 아직 소책자가 없어요.</p>');
   h+='<p class="kc-note">이 서재의 소책자와 오디오북은 개인 공부용입니다. 책을 대신하지 않으며, 비밀번호를 다른 분께 알려 주지 마세요.</p>';
