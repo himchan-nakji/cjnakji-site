@@ -46,9 +46,10 @@ body{background:#f7f3ec}
 </style></head><body>
 <div class="lb-top"><div class="in"><a href="../index.html">🐙 힘찬낙지명가</a><span><a class="bt" href="../insight/">북인사이트</a> <a class="bt" id="lbOut" href="#" hidden>잠그기</a></span></div></div>
 <div class="lb-wrap" id="app">
-<form class="lb-lock" id="lf"><div class="ic">📚</div><h1>나의 서재</h1><p>책읽는 범창의 개인 서재입니다.<br>관리자 비밀번호(숫자 4자리)를 넣어 주세요.</p>
+<form class="lb-lock" id="lf"><div class="ic">📚</div><h1>나의 서재</h1><p>전자책과 요약본을 모아 둔 개인 서재입니다.<br>관리자 비밀번호(숫자 4자리)를 넣어 주세요.</p>
 <input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password" aria-label="비밀번호"><button>서재 열기</button><div class="lb-err" id="err" role="status"></div></form>
 </div>
+<link rel="stylesheet" href="shelf26.css?v=1226a"><script src="shelf26.js?v=1226a"></script>
 <script src="personal.js?v=20261225d"></script>
 <script>
 (function(){
@@ -67,7 +68,7 @@ globalThis.list = function list(q){
   h+='<div class="lb-tool"><input id="q" type="search" placeholder="책 제목, 지은이, 낱말로 찾기" value="'+e(q)+'"></div><div class="lb-grid">';
   b.forEach(function(x){h+='<a class="lb-card" href="#b/'+x.slug+'"><img src="'+e(x.cover)+'" alt="" loading="lazy"><div><span class="n">No.'+x.no+' · '+e(x.date)+'</span><h3>'+e(x.title)+'</h3><p>'+e(x.author)+'</p></div></a>'});
   h+='</div>'+(b.length?'':'<p class="lb-note">찾는 책이 없어요.</p>')+'<p class="lb-note">이 서재의 요약본은 개인 공부용입니다. 비밀번호를 다른 분께 알려 주지 마세요.</p>';
-  app.innerHTML='<div class="bk-nav"><span>독서 요약 책장</span><a href="#collection">별책서재 · 원문과 PDF 찾기</a></div>'+h; var qi=document.getElementById('q'); qi.oninput=function(){var p=qi.selectionStart; list(qi.value); var n=document.getElementById('q'); n.focus(); n.setSelectionRange(p,p);};
+  app.innerHTML='<div class="bk-nav"><a href="#ebooks">전자책 전체 검색</a><span>독서 요약 책장</span><a href="#collection">별책서재 · 원문과 PDF 찾기</a></div>'+h; var qi=document.getElementById('q'); qi.oninput=function(){var p=qi.selectionStart; list(qi.value); var n=document.getElementById('q'); n.focus(); n.setSelectionRange(p,p);};
 }
 globalThis.detail = function detail(s){
   var x=D.books.find(function(b){return b.slug===s}); if(!x){location.hash='';return}
@@ -85,7 +86,7 @@ globalThis.detail = function detail(s){
   body+=S('ck','☑️ 실천 점검표',(x.checklist||[]).length?'<div class="lb-ck">'+x.checklist.map(function(t,i){return '<label><input type="checkbox" data-i="'+i+'"'+(saved[i]?' checked':'')+'> '+e(t)+'</label>'}).join('')+'</div><p class="lb-tip">체크한 것은 이 기기에 저장돼요.</p>':'');
   body+=S('qs','🗣 독서모임 질문','<ol>'+(x.questions||[]).map(function(t){return '<li>'+e(t)+'</li>'}).join('')+'</ol>');
   body+=S('rl','📗 함께 읽으면 좋은 책',x.related?'<p>'+e(x.related)+'</p>':'');
-  var h='<a class="lb-back" href="#">← 서재 목록</a><section class="lb-head"><img src="'+e(x.cover)+'" alt="'+e(x.title)+' 표지"><div><span class="n" style="color:#1d6b6b;font-weight:700">No.'+x.no+' · '+e(x.date)+'</span><h1>'+e(x.title)+'</h1><div class="m">'+e(x.author)+' 지음'+(x.translator?' · '+e(x.translator)+' 옮김':'')+' · '+e(x.publisher)+(x.year?' · '+e(x.year):'')+'</div><p class="lb-one">'+e(x.oneLine)+'</p></div></section>';
+  var h='<a class="lb-back" href="#notes">← 서재 목록</a><section class="lb-head"><img src="'+e(x.cover)+'" alt="'+e(x.title)+' 표지"><div><span class="n" style="color:#1d6b6b;font-weight:700">No.'+x.no+' · '+e(x.date)+'</span><h1>'+e(x.title)+'</h1><div class="m">'+e(x.author)+' 지음'+(x.translator?' · '+e(x.translator)+' 옮김':'')+' · '+e(x.publisher)+(x.year?' · '+e(x.year):'')+'</div><p class="lb-one">'+e(x.oneLine)+'</p></div></section>';
   h+='<nav class="lb-toc">'+sec.map(function(a){return '<a href="#" data-go="'+a[0]+'">'+a[1].split('<small')[0]+'</a>'}).join('')+'</nav>'+body;
   h+='<div class="lb-links">'+(x.listen?'<a class="btn p" href="'+e(x.listen)+'">🎧 북인사이트 해설 듣기</a>':'')+(x.insight?'<a class="btn o" href="'+e(x.insight)+'">북인사이트 글</a>':'')+'<a class="btn o" href="#" onclick="window.print();return false">🖨 인쇄하기</a><a class="btn o" href="#">서재 목록</a></div><p class="lb-note">개인 공부용 요약본입니다. 책을 대신하지 않습니다.</p>';
   app.innerHTML=h; scrollTo(0,0);
@@ -93,7 +94,7 @@ globalThis.detail = function detail(s){
   var all=document.getElementById('lbAll'); if(all) all.onclick=function(){var ds=app.querySelectorAll('#pt details'),o=![].some.call(ds,function(d){return !d.open});ds.forEach(function(d){d.open=!o});return false;};
   app.querySelectorAll('.lb-ck input').forEach(function(c){c.onchange=function(){saved[c.dataset.i]=c.checked;localStorage.setItem(ck,JSON.stringify(saved));}});
 }
-globalThis.route = function route(){ if(!D) return; if(location.hash==='#collection'){window.showPersonalBooks();return;}  var m=location.hash.match(/^#b\/(.+)/); if(m) detail(decodeURIComponent(m[1])); else list(''); }
+globalThis.route = function route(){ if(!D) return; if((!location.hash||location.hash==='#ebooks')&&window.BCbooks){window.BCbooks(app);scrollTo(0,0);return;} if(location.hash==='#collection'){window.showPersonalBooks();return;}  var m=location.hash.match(/^#b\/(.+)/); if(m) detail(decodeURIComponent(m[1])); else list(''); }
 globalThis.tryPin = async function tryPin(pin, silent){
   try{ D=await open(pin); sessionStorage.setItem('hcLib',pin); document.getElementById('lbOut').hidden=false; route(); }
   catch(x){ D=null; sessionStorage.removeItem('hcLib'); if(!silent) document.getElementById('err').textContent='비밀번호가 맞지 않아요. 다시 넣어 주세요.'; }
