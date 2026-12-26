@@ -1,6 +1,6 @@
 {
   "dash": {
-    "updated": "2026-12-26T08:34",
+    "updated": "2026-12-26T10:22",
     "channels": [
       {
         "name": "홈페이지",
@@ -5226,6 +5226,22 @@
         [
           "총무님용 한 장",
           "https://cjnakji.kr/chongmu.html"
+        ],
+        [
+          "블로그 글(12/26 공개)",
+          "https://blog.naver.com/hopejjw/224524538918"
+        ],
+        [
+          "인스타 게시물",
+          "https://www.instagram.com/p/DhZJ5WIoZQA/"
+        ],
+        [
+          "스레드",
+          "https://www.threads.com/@jangjuweon20/post/DhZJ6jrH3J9"
+        ],
+        [
+          "신년회 쇼츠(12/26 18:00)",
+          "https://youtube.com/shorts/JiUUFImj2jc"
         ]
       ],
       "hist": [
@@ -5258,6 +5274,11 @@
           "2026-12-22T10:03",
           "게시",
           "플레이스 소식·당근 소식 게시 (플레이스 공지 「[신년회 예약 받습니다] 총무님용 한 장 준비했어요」 기간 2026.12.22~2027.01.31, 소식탭 맨 위 확인 https://m.place.naver.com/restaurant/13545598/feed · 당근 소식 「새해 첫 모임 장소, 사창동 힘찬낙지명가」 공개 화면 확인 https://www.daangn.com/kr/business-post/새해-첫-모임-장소-사창동-힘찬낙지명가-or7t8s61xay7/)"
+        ],
+        [
+          "2026-12-26T10:22",
+          "게시",
+          "12/26 결과: ① 블로그 「청주 신년회 장소」 10:00 공개 확인(https://blog.naver.com/hopejjw/224524538918) ② 홈페이지 맨 위 띠 문구를 '1월 신년회·새해 가족 모임 예약 접수 중 · 인원별 예상 금액은 총무님용 한 장에서'로 교체(67개 페이지, 라이브 확인) ③ 인스타 @jangjuweon20 사진 게시(위치 '힘찬낙지' 사창동, https://www.instagram.com/p/DhZJ5WIoZQA/) ④ 스레드 공유(https://www.threads.com/@jangjuweon20/post/DhZJ6jrH3J9) ⑤ 프로필 링크는 웹에서 수정 불가(앱 전용)라 그대로 ⑥ 쇼츠 15초 12/26 18:00 공개 예약(https://youtube.com/shorts/JiUUFImj2jc, 설명 링크 chongmu.html?src=youtube)"
         ]
       ]
     },
@@ -6159,6 +6180,29 @@
           "2026-12-26T08:34",
           "원본",
           "자동 게시"
+        ]
+      ]
+    },
+    {
+      "no": 226,
+      "t": "블로그 홍보 글 - 청주 신년회 장소｜힘찬낙지명가 연포탕+산낙지볶음 세트, 총무님 인원별 한 상",
+      "kind": "웹페이지",
+      "cat": "블로그",
+      "at": "2026-12-26T10:22",
+      "img": "images/board/blog-newyear-chongmu-20261226.jpg",
+      "status": "완료",
+      "desc": "대표 검색어 \"청주 신년회 장소\". 신년회 캠페인 1편. 총무님 인원별 추천 한 상(4명 세트 大 1개 79,000원, 8명 2개 158,000원)과 총무님용 한 장(chongmu.html?src=blog) 연결. 조개·전복 없는 사진만 사용. 12/20 대표님 \"전부 승인\", 12/26 10:00 예약 발행, 공개 확인.",
+      "links": [
+        [
+          "블로그 글 열기",
+          "https://blog.naver.com/hopejjw/224524538918"
+        ]
+      ],
+      "hist": [
+        [
+          "2026-12-26T10:22",
+          "원본",
+          "12/26 10:00 예약 발행 공개 확인(글 목록 공개 상태)"
         ]
       ]
     }
