@@ -4,7 +4,7 @@ var d=document,skin=d.documentElement.getAttribute('data-skin')||'c',q=new URLSe
 var COPY={
  a:{eb:'청주 사창동 · 부부가 지켜 온 산낙지 한 상',h:'화려하게 끓이지 않고,<br><em>편안하게</em> 끓입니다.',l:'먹고 나면 속이 편하다는 말을 가장 귀하게 여깁니다. 17년째 부부가 지켜 온 산낙지 한 상.'},
  b:{eb:'청주 사창동 · 낙지대장 범창집',h:'산낙지는<br><em>낙지대장</em>한테<br>맡기세요!',l:'17년째 부부가 끓이는 박속연포탕과 산낙지볶음. 먹고 나면 속이 편해서 자꾸 생각나는 한 상.'},
- c:{eb:'청주 사창동 · 산낙지 보양식 17년',h:'올해 송년회는<br>술자리 말고<br><em>감사의 한 끼</em>로.',l:'박속연포탕과 산낙지볶음 세트. 총무님이 고민할 건 날짜와 인원, 단 두 가지입니다.'}
+ c:{eb:'청주 사창동 · 산낙지 보양식 17년',h:'새해 신년회는<br>술자리 말고<br><em>감사의 한 끼</em>로.',l:'박속연포탕과 산낙지볶음 세트. 총무님이 고민할 건 날짜와 인원, 단 두 가지입니다.'}
 };
 var c=COPY[skin];if(c){var e=d.querySelector('[data-c=eb]'),h=d.querySelector('[data-c=h]'),l=d.querySelector('[data-c=l]');if(e)e.textContent=c.eb;if(h)h.innerHTML=c.h;if(l)l.textContent=c.l;}
 /* 미리보기 중에는 페이지를 옮겨도 같은 디자인 유지 */
