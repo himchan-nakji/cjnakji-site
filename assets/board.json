@@ -1,6 +1,6 @@
 {
   "dash": {
-    "updated": "2026-12-28T01:47",
+    "updated": "2026-12-28T06:09",
     "channels": [
       {
         "name": "홈페이지",
@@ -201,85 +201,6 @@
     "uploadDrive": "https://drive.google.com/drive/folders/16lSSLBH6cwlanbJvOiGxaQZk5qXqCkwz"
   },
   "posts": [
-    {
-      "no": 233,
-      "t": "시니어 스마트폰 교안 5장 - 사진 보내기·말로 카톡 쓰기·카톡 지우기·글자 크게·AI에게 물어보기 (A4 인쇄용)",
-      "kind": "파일",
-      "cat": "시니어 교육",
-      "at": "2026-12-27T15:35",
-      "img": "images/board/senior-lesson-20261227.jpg",
-      "status": "완료",
-      "desc": "60~70대 스마트폰 왕초보용 한 장 교안 5종. 한 장에 한 가지씩, 네 단계로 따라 하게 만들었다. 단계마다 화면 그림과 누를 곳, 잘됐는지 확인하는 \"맞아요!\" 문구가 있고, 아래에는 막혔을 때 할 일과 \"도움 없이 혼자 했어요\" 세 번 표시 칸이 있다. 갤럭시 기준, A4, 지마켓 산스. 휴대폰마다 버튼 위치가 조금 다를 수 있어 수업 전에 한 번 따라 해 보고 쓴다. 수업에서 막힌 부분이 나오면 고쳐서 새 판으로 올린다. 추천 순서: 4번 글자 크게 하기부터.",
-      "links": [
-        [
-          "5장 묶음 PDF (한 번에 인쇄)",
-          "https://cjnakji.kr/downloads/senior-lesson-5set-20261227.pdf"
-        ],
-        [
-          "큰 글씨로 보기",
-          "https://cjnakji.kr/downloads/senior-lesson-preview-20261227.html"
-        ],
-        [
-          "1. 카카오톡으로 사진 보내기",
-          "https://cjnakji.kr/downloads/senior-lesson-1-photo-20261227.pdf"
-        ],
-        [
-          "2. 말로 카카오톡 쓰기",
-          "https://cjnakji.kr/downloads/senior-lesson-2-voice-20261227.pdf"
-        ],
-        [
-          "3. 잘못 보낸 카카오톡 지우기",
-          "https://cjnakji.kr/downloads/senior-lesson-3-delete-20261227.pdf"
-        ],
-        [
-          "4. 휴대폰 글자 크게 하기",
-          "https://cjnakji.kr/downloads/senior-lesson-4-fontsize-20261227.pdf"
-        ],
-        [
-          "5. AI에게 말로 물어보기",
-          "https://cjnakji.kr/downloads/senior-lesson-5-ai-20261227.pdf"
-        ]
-      ]
-    },
-    {
-      "t": "12/27 녹취 기반 블로그 7편 발행·예약",
-      "kind": "링크",
-      "cat": "블로그",
-      "at": "2026-12-27T13:57",
-      "status": "완료",
-      "desc": "12월 녹취를 바탕으로 쓴 후기 7편. 1편 즉시 발행, 2~7편은 14:00부터 30분 간격 예약(16:30까지). 카테고리 배움·AI 성장기록.",
-      "links": [
-        [
-          "1편 즉시(13:33)",
-          "https://blog.naver.com/hopejjw/224532457074"
-        ],
-        [
-          "2편 14:00",
-          "https://blog.naver.com/hopejjw/224532465900"
-        ],
-        [
-          "3편 14:30",
-          "https://blog.naver.com/hopejjw/224532470978"
-        ],
-        [
-          "4편 15:00",
-          "https://blog.naver.com/hopejjw/224532473688"
-        ],
-        [
-          "5편 15:30",
-          "https://blog.naver.com/hopejjw/224532476063"
-        ],
-        [
-          "6편 16:00",
-          "https://blog.naver.com/hopejjw/224532478109"
-        ],
-        [
-          "7편 16:30",
-          "https://blog.naver.com/hopejjw/224532482387"
-        ]
-      ],
-      "no": 232
-    },
     {
       "t": "네이버 블로그 첫 화면·예약 동선 정리",
       "kind": "웹페이지",
@@ -6435,6 +6356,85 @@
       ]
     },
     {
+      "t": "12/27 녹취 기반 블로그 7편 발행·예약",
+      "kind": "링크",
+      "cat": "블로그",
+      "at": "2026-12-27T13:57",
+      "status": "완료",
+      "desc": "12월 녹취를 바탕으로 쓴 후기 7편. 1편 즉시 발행, 2~7편은 14:00부터 30분 간격 예약(16:30까지). 카테고리 배움·AI 성장기록.",
+      "links": [
+        [
+          "1편 즉시(13:33)",
+          "https://blog.naver.com/hopejjw/224532457074"
+        ],
+        [
+          "2편 14:00",
+          "https://blog.naver.com/hopejjw/224532465900"
+        ],
+        [
+          "3편 14:30",
+          "https://blog.naver.com/hopejjw/224532470978"
+        ],
+        [
+          "4편 15:00",
+          "https://blog.naver.com/hopejjw/224532473688"
+        ],
+        [
+          "5편 15:30",
+          "https://blog.naver.com/hopejjw/224532476063"
+        ],
+        [
+          "6편 16:00",
+          "https://blog.naver.com/hopejjw/224532478109"
+        ],
+        [
+          "7편 16:30",
+          "https://blog.naver.com/hopejjw/224532482387"
+        ]
+      ],
+      "no": 232
+    },
+    {
+      "no": 233,
+      "t": "시니어 스마트폰 교안 5장 - 사진 보내기·말로 카톡 쓰기·카톡 지우기·글자 크게·AI에게 물어보기 (A4 인쇄용)",
+      "kind": "파일",
+      "cat": "시니어 교육",
+      "at": "2026-12-27T15:35",
+      "img": "images/board/senior-lesson-20261227.jpg",
+      "status": "완료",
+      "desc": "60~70대 스마트폰 왕초보용 한 장 교안 5종. 한 장에 한 가지씩, 네 단계로 따라 하게 만들었다. 단계마다 화면 그림과 누를 곳, 잘됐는지 확인하는 \"맞아요!\" 문구가 있고, 아래에는 막혔을 때 할 일과 \"도움 없이 혼자 했어요\" 세 번 표시 칸이 있다. 갤럭시 기준, A4, 지마켓 산스. 휴대폰마다 버튼 위치가 조금 다를 수 있어 수업 전에 한 번 따라 해 보고 쓴다. 수업에서 막힌 부분이 나오면 고쳐서 새 판으로 올린다. 추천 순서: 4번 글자 크게 하기부터.",
+      "links": [
+        [
+          "5장 묶음 PDF (한 번에 인쇄)",
+          "https://cjnakji.kr/downloads/senior-lesson-5set-20261227.pdf"
+        ],
+        [
+          "큰 글씨로 보기",
+          "https://cjnakji.kr/downloads/senior-lesson-preview-20261227.html"
+        ],
+        [
+          "1. 카카오톡으로 사진 보내기",
+          "https://cjnakji.kr/downloads/senior-lesson-1-photo-20261227.pdf"
+        ],
+        [
+          "2. 말로 카카오톡 쓰기",
+          "https://cjnakji.kr/downloads/senior-lesson-2-voice-20261227.pdf"
+        ],
+        [
+          "3. 잘못 보낸 카카오톡 지우기",
+          "https://cjnakji.kr/downloads/senior-lesson-3-delete-20261227.pdf"
+        ],
+        [
+          "4. 휴대폰 글자 크게 하기",
+          "https://cjnakji.kr/downloads/senior-lesson-4-fontsize-20261227.pdf"
+        ],
+        [
+          "5. AI에게 말로 물어보기",
+          "https://cjnakji.kr/downloads/senior-lesson-5-ai-20261227.pdf"
+        ]
+      ]
+    },
+    {
       "no": 234,
       "t": "유튜브 쇼츠 12/28 예약 3건 - 《시작이 준비를 이긴다》 + 산낙지라면 2편",
       "kind": "영상",
@@ -6482,6 +6482,29 @@
           "2026-12-28T01:47",
           "원본",
           "6일차 10권 소책자·서재 공개(오디오 제작 중)"
+        ]
+      ]
+    },
+    {
+      "no": 236,
+      "t": "북인사이트 No.30 《퓨처 셀프》 + 나의 서재 3권",
+      "kind": "웹페이지",
+      "cat": "홈페이지",
+      "at": "2026-12-28T06:09",
+      "img": "images/board/insight-20261228.jpg",
+      "status": "완료",
+      "desc": "하루 1권 자동 발행(12/28). 벤저민 하디 《퓨처 셀프》(최은아 옮김, 상상스퀘어) 한 줄 요약·이런 분께·핵심 3가지(미래의 나에게 말을 걸어 보세요·20년 뒤의 내가 오늘을 다시 산다면·오늘의 선택은 미래의 나에게 청구서로 갑니다)·책 속 한 줄·범창의 생각·오늘의 실천, 구글 AI 여성 음성(Gemini TTS Achernar) 해설 3분 58초와 대본, 실제 책 표지 대표 이미지·서점 링크. 나의 서재(비밀번호)에 요약본 3권 추가(퓨처 셀프, 하버드 스트레스 수업, 감정은 습관이다) → 서재 58권.",
+      "links": [
+        [
+          "퓨처 셀프 듣기",
+          "https://cjnakji.kr/insight/future-self-listen.html"
+        ]
+      ],
+      "hist": [
+        [
+          "2026-12-28T06:09",
+          "원본",
+          "북인사이트 30호 발행 + 나의 서재 3권(자동 루틴)"
         ]
       ]
     }
