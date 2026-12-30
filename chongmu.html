@@ -32,6 +32,7 @@ a{color:inherit}
 .box{background:#fff;border-radius:20px;padding:20px 18px;margin:16px 0;box-shadow:0 10px 30px rgba(15,42,61,.08)}
 .box h2{font-size:22px;margin-bottom:12px}
 .box h2 small{display:block;font-size:15px;color:var(--muted);font-weight:300;margin-top:4px}
+.box h2 small.guide{font-size:17px;font-weight:500;line-height:1.5;margin-top:6px;word-break:keep-all}
 .people{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .people button{width:64px;height:64px;border-radius:16px;border:2px solid var(--line);background:var(--soft);font-size:32px;font-family:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
 .people .n{font-size:44px;font-weight:700;text-align:center;flex:1}
@@ -82,10 +83,10 @@ a{color:inherit}
 <main class="wrap">
 
 <section class="box" aria-labelledby="h-people">
-<h2 id="h-people">① 몇 분이 오세요?</h2>
+<h2 id="h-people">① 몇 분이 오세요?<small class="guide">모임 인원을 체크해 주세요. 인원수를 고르시면 예상 금액이 바로 나옵니다.</small></h2>
 <div class="people">
 <button type="button" id="minus" aria-label="한 명 줄이기">−</button>
-<div class="n" aria-live="polite"><span id="num">8</span><small>명</small></div>
+<div class="n" aria-live="polite"><span id="num">4</span><small>명</small></div>
 <button type="button" id="plus" aria-label="한 명 늘리기">+</button>
 </div>
 <div class="quick" id="quick">
@@ -140,7 +141,7 @@ a{color:inherit}
 <script>
 (function(){
 var P={setL:79000,setM:59000,gopL:69000,gopM:49000,haesin:119000};
-var n=8, pick=0, plans=[];var SRC=(new URLSearchParams(location.search).get('src')||'').replace(/[^a-z0-9_-]/gi,'').slice(0,20);var SRCK={blog:'블로그',place:'플레이스',daangn:'당근',insta:'인스타',sms:'문자',qr:'매장QR',home:'홈 팝업',group:'단체 페이지',kakao:'카톡',youtube:'유튜브'};
+var n=4, pick=0, plans=[];var SRC=(new URLSearchParams(location.search).get('src')||'').replace(/[^a-z0-9_-]/gi,'').slice(0,20);var SRCK={blog:'블로그',place:'플레이스',daangn:'당근',insta:'인스타',sms:'문자',qr:'매장QR',home:'홈 팝업',group:'단체 페이지',kakao:'카톡',youtube:'유튜브'};
 function won(v){return v.toLocaleString('ko-KR')+'원'}
 function per(v){var x=Math.round(v/n/100)*100;return '1인 약 '+x.toLocaleString('ko-KR')+'원'}
 function build(){
