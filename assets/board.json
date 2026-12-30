@@ -1,6 +1,6 @@
 {
   "dash": {
-    "updated": "2026-12-30T08:55",
+    "updated": "2026-12-30T14:04",
     "channels": [
       {
         "name": "홈페이지",
@@ -6645,6 +6645,29 @@
           "2026-12-30T08:34",
           "원본",
           "자동 게시"
+        ]
+      ]
+    },
+    {
+      "no": 242,
+      "t": "범창의 핵심 소책자 제1권 《나는 말하듯이 쓴다》",
+      "kind": "문서",
+      "cat": "드라이브",
+      "at": "2026-12-30T14:04",
+      "img": "images/board/booklet-01-write-like-speaking.jpg",
+      "status": "완료",
+      "desc": "강원국 지음. 큰 글씨 15쪽 개인용 요약 소책자. 본문은 범창님 부계정으로 로그인해야 열립니다.",
+      "links": [
+        [
+          "소책자 열기(본인만)",
+          "https://drive.google.com/file/d/1HNmNPhVctlyc02K3cgVgqwuDbaXOMJZn/view"
+        ]
+      ],
+      "hist": [
+        [
+          "2026-12-30T14:04",
+          "원본",
+          "제1권 완성"
         ]
       ]
     }
